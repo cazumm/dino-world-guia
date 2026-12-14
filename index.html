@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia do Dino World</title>
+<meta name="description" content="Comandos, classes, pesca, fazenda, itens, coleção e tudo o que é igual para todo mundo no Dino World.">
+<style>
+:root{--fundo:#07080d;--painel:#0b0d14;--texto:#f3f3ee;--cinza:#8b91a6;--escuro:#3c4257;--verde:#7fd27c;--amarelo:#ffd75e;--azul:#6fb7ff;--osso:#f1e4c6;--moldura:#3d63c9}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px}
+header{border:2px solid var(--moldura);background:var(--painel);padding:16px;margin-bottom:16px}
+h1{margin:0;color:var(--amarelo);text-transform:uppercase;letter-spacing:.08em;font-size:1.8em}
+h2{color:var(--amarelo);text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid var(--moldura);padding-bottom:4px;margin-top:40px}
+h3{color:var(--verde);text-transform:uppercase;letter-spacing:.04em;font-size:1.05em;margin-top:28px}
+h4{color:var(--osso);margin:18px 0 6px}
+a{color:var(--azul)}
+code{color:var(--verde);background:var(--painel);padding:0 4px;border:1px solid var(--escuro);white-space:nowrap;font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+nav{background:var(--painel);border:2px solid var(--escuro);padding:12px 16px}
+nav ul{margin:0;padding-left:18px}
+nav li{margin:6px 0}
+nav li>a{color:var(--amarelo);text-transform:uppercase;font-weight:bold;text-decoration:none}
+nav .subs{display:block;font-size:.88em}
+nav .subs a{color:var(--cinza);margin-right:12px;text-decoration:none;display:inline-block}
+nav .subs a:hover,nav li>a:hover{text-decoration:underline}
+.rolar{overflow-x:auto;margin:8px 0;border:1px solid var(--escuro)}
+table{border-collapse:collapse;width:100%;font-size:.93em}
+th{background:var(--moldura);color:var(--texto);text-align:left;text-transform:uppercase;font-size:.85em;letter-spacing:.04em}
+th,td{padding:6px 10px;vertical-align:top}
+tbody tr:nth-child(odd){background:var(--painel)}
+td{border-top:1px solid var(--escuro)}
+.nota{color:var(--cinza);font-size:.9em;margin-top:4px}
+.topo{font-size:.85em}
+footer{color:var(--cinza);border-top:2px solid var(--moldura);margin-top:40px;padding-top:12px;font-size:.9em}
+@media (max-width:600px){main{padding:10px}h1{font-size:1.4em}th,td{padding:5px 7px}table{font-size:.88em}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Guia do Dino World</h1><p>Tudo o que é igual para todo mundo no jogo da live: comandos, classes, pesca, fazenda, itens, coleção e mais. Os números saem direto do jogo; no chat, <code>!guia</code> manda este endereço: <a href="https://cazumm.github.io/dino-world-guia/">https://cazumm.github.io/dino-world-guia/</a></p></header>
+<nav id="indice"><h2>Índice</h2><ul>
+<li><a href="#comandos">Comandos</a><span class="subs"><a href="#cmd-principais">Os principais</a><a href="#cmd-hub">HUB (a praça)</a><a href="#cmd-lago">Lago (pesca)</a><a href="#cmd-fazenda">Fazenda</a><a href="#cmd-aventura">Aventura</a><a href="#cmd-minijogos">Minijogos</a><a href="#cmd-temas">Por tema (!ajuda tema)</a><a href="#cmd-custos">Comandos que custam ossos</a><a href="#cmd-todos">Todos os comandos e sinônimos</a></span></li>
+<li><a href="#classes">Classes</a><span class="subs"><a href="#classes-lista">As classes</a><a href="#classes-bardo">Instrumentos do bardo</a><a href="#classes-itens">Itens de classe</a></span></li>
+<li><a href="#pesca">Pesca</a><span class="subs"><a href="#pesca-como">Como funciona</a><a href="#pesca-niveis">Níveis de pesca</a><a href="#pesca-varas">Varas (!vara)</a><a href="#pesca-ferramentas">Carretilhas, anzóis e bonés</a><a href="#pesca-formas">Formas de pescar e petrechos</a><a href="#pesca-iscas">Iscas (!isca)</a><a href="#pesca-ceva">Ceva (!ceva)</a><a href="#pesca-viveiro">Viveiro (!viveiro)</a><a href="#pesca-armadilhas">Armadilhas (!armar)</a><a href="#pesca-peixes">Peixes</a><a href="#pesca-tubarao">Tubarão do Lago</a></span></li>
+<li><a href="#fazenda">Fazenda</a><span class="subs"><a href="#fazenda-plantas">Plantas (!planta)</a><a href="#fazenda-canteiros">Canteiros (!canteiro)</a><a href="#fazenda-ferramentas">Enxadas, regadores e chapéus</a><a href="#fazenda-idle">Aspersor e silo</a><a href="#fazenda-adubo">Adubo (!aduba) e marmitas (!marmita)</a><a href="#fazenda-niveis">Níveis da fazenda</a></span></li>
+<li><a href="#itens">Itens</a><span class="subs"><a href="#itens-raridades">Raridades</a><a href="#itens-loja">Loja (!loja)</a><a href="#itens-catalogo">Catálogo</a><a href="#itens-variacoes">Variações (material, tamanho e efeito)</a><a href="#itens-forja">Forja (!forjar)</a><a href="#itens-essencias">Essências (!essencia)</a><a href="#itens-lendarios">Efeitos lendários</a><a href="#itens-fundo">Itens do fundo e conjuntos</a></span></li>
+<li><a href="#colecao">Coleção</a><span class="subs"><a href="#colecao-peixes">PEIXES (32)</a><a href="#colecao-colheitas">COLHEITAS (8)</a><a href="#colecao-chefes">CHEFÕES (9)</a><a href="#colecao-lendarios">LENDÁRIOS (18)</a><a href="#colecao-titulos">Títulos da coleção</a></span></li>
+<li><a href="#lives">Lives e presente do dia</a><span class="subs"><a href="#lives-marcos">Marcos de lives</a><a href="#lives-presente">Presente do dia</a></span></li>
+<li><a href="#vila">Vila do bando</a><span class="subs"><a href="#vila-obras">Obras</a></span></li>
+<li><a href="#mascotes">Mascotes</a><span class="subs"><a href="#mascotes-lista">Mascotes do sorteio</a><a href="#mascotes-batalha">Pets de batalha</a></span></li>
+<li><a href="#dominio">Domínio</a><span class="subs"><a href="#dominio-plantas">Plantas</a><a href="#dominio-peixes">Peixes</a></span></li>
+<li><a href="#conquistas">Conquistas e títulos</a><span class="subs"><a href="#conquistas-lista">Conquistas</a></span></li>
+<li><a href="#updates">Updates</a><span class="subs"><a href="#update-1">14/12 · Bot mais curto no chat</a><a href="#update-2">13/12 · Coleção, ovo do dino novo e lives contadas</a><a href="#update-3">13/12 · Pesca no molde da fazenda e a fogueira do descanso</a><a href="#update-4">09/12 · Lendários de verdade e batalha viva</a><a href="#update-5">08/12 · Fazenda idle e o Bardo</a><a href="#update-6">06/12 · Ideias e novidades no chat</a><a href="#update-7">06/12 · Update de dezembro</a><a href="#update-8">06/12 · Mundo 3D e rio</a><a href="#update-9">01/12 · Profundezas e Pesca 2</a></span></li>
+</ul></nav>
+<section id="comandos"><h2>Comandos</h2><h3 id="cmd-principais">Os principais</h3><p>Todo comando começa com <b>!</b> e vai no chat da live. Estes valem em qualquer lugar:</p><div class="rolar"><table><thead><tr><th>comando</th><th>o que faz</th></tr></thead><tbody>
+<tr><td><code>!roar</code></td><td>entra</td></tr>
+<tr><td><code>!auto</code></td><td>joga sozinho (!dauto desliga)</td></tr>
+<tr><td><code>!stats</code></td><td>ficha</td></tr>
+<tr><td><code>!ossos</code></td><td>saldo</td></tr>
+<tr><td><code>!coxinha</code></td><td>cura (5 ossos)</td></tr>
+<tr><td><code>!update</code></td><td>novidades</td></tr>
+<tr><td><code>!ideia</code></td><td>sua ideia</td></tr>
+</tbody></table></div>
+<h3 id="cmd-hub">HUB (a praça)</h3><div class="rolar"><table><thead><tr><th>comando</th><th>o que faz</th></tr></thead><tbody>
+<tr><td><code>!d !a !w</code></td><td>anda (junte: !ddw)</td></tr>
+<tr><td><code>!pular</code></td><td>pula</td></tr>
+<tr><td><code>!morder nome</code></td><td>morde outro dino (sem nome: o mais perto)</td></tr>
+<tr><td><code>!jornada</code></td><td>aventura</td></tr>
+<tr><td><code>!pesca</code></td><td>lago</td></tr>
+<tr><td><code>!fazenda</code></td><td>leva a galera para a fazenda (no HUB) ou mostra seus canteiros</td></tr>
+<tr><td><code>!minigame</code></td><td>(quando quiser)</td></tr>
+</tbody></table></div>
+<h3 id="cmd-lago">Lago (pesca)</h3><div class="rolar"><table><thead><tr><th>comando</th><th>o que faz</th></tr></thead><tbody>
+<tr><td><code>!m</code></td><td>puxa o peixe fisgado (sem peixe, tropeça na água)</td></tr>
+<tr><td><code>!a !d</code></td><td>andam na margem</td></tr>
+<tr><td></td><td>tubarão: !m morde</td></tr>
+<tr><td><code>!isca</code></td><td>lista e escolhe a isca da pesca</td></tr>
+<tr><td><code>!peixes</code></td><td>sua coleção de peixes</td></tr>
+<tr><td><code>!vara</code></td><td>lista as varas; !vara N compra ou troca</td></tr>
+<tr><td><code>!carretilha !anzol !bone</code></td><td>lista e compra carretilhas; lista e compra anzóis; lista e compra bonés de pesca</td></tr>
+<tr><td><code>!ceva</code></td><td>compra ou melhora a ceva</td></tr>
+<tr><td><code>!viveiro</code></td><td>mostra o viveiro; !viveiro vender ou soltar</td></tr>
+<tr><td><code>!armar</code></td><td>arma uma armadilha (1 ou 2); sem nada, recolhe as prontas</td></tr>
+<tr><td><code>!hub</code></td><td>volta</td></tr>
+</tbody></table></div>
+<h3 id="cmd-fazenda">Fazenda</h3><div class="rolar"><table><thead><tr><th>comando</th><th>o que faz</th></tr></thead><tbody>
+<tr><td><code>!planta</code></td><td>lista</td></tr>
+<tr><td><code>!planta N</code></td><td>planta</td></tr>
+<tr><td><code>!rega</code></td><td>adianta</td></tr>
+<tr><td><code>!colhe</code></td><td>quando estiver pronta</td></tr>
+<tr><td><code>!aduba</code></td><td>põe adubo num canteiro</td></tr>
+<tr><td><code>!bolsa</code></td><td>mostra adubos, iscas, marmitas e essências</td></tr>
+<tr><td><code>!canteiro</code></td><td>compra mais</td></tr>
+<tr><td><code>!aspersor</code></td><td>rega sozinho</td></tr>
+<tr><td><code>!silo</code></td><td>colhe sozinho</td></tr>
+<tr><td><code>!enxada !regador !chapeu</code></td><td>ferramentas</td></tr>
+<tr><td><code>!hub</code></td><td>volta</td></tr>
+</tbody></table></div>
+<h3 id="cmd-aventura">Aventura</h3><div class="rolar"><table><thead><tr><th>comando</th><th>o que faz</th></tr></thead><tbody>
+<tr><td><code>!a !d</code></td><td>anda</td></tr>
+<tr><td><code>!w</code></td><td>pula</td></tr>
+<tr><td><code>!e (!poder)</code></td><td>golpe especial</td></tr>
+<tr><td><code>!marmita</code></td><td>come</td></tr>
+<tr><td></td><td>paredão: !m quebra, !s cava no X (mais !poder = mais bravo, recarrega rápido)</td></tr>
+<tr><td></td><td>no mapa !a !d votam o caminho</td></tr>
+<tr><td></td><td>fogueira do descanso: !seguir ou !encerrar</td></tr>
+<tr><td><code>!recorde</code></td><td>as melhores runs da aventura sem fim</td></tr>
+</tbody></table></div>
+<h3 id="cmd-minijogos">Minijogos</h3><p>Em qualquer minijogo: veja os comandos embaixo da tela · !auto joga sozinho.</p><div class="rolar"><table><thead><tr><th>jogo</th><th>comandos</th></tr></thead><tbody>
+<tr><td>Votação do próximo jogo</td><td>!1 !2 !3 vota no próximo jogo</td></tr>
+<tr><td>Arena Jurássica</td><td>!a !d anda · !w pula · !s desce · !m morde · !e poder</td></tr>
+<tr><td>Corrida do Queijo</td><td>!1 !2 !3 escolhe a rampa · !forte !fraco · !pulo (um por corrida)</td></tr>
+<tr><td>Gelo Fino</td><td>!d !a !w !s anda (junte: !ddwd) · atravesse sem cair no gelo fino</td></tr>
+<tr><td>Cabo de Guerra</td><td>!m (ou !puxa) puxa a corda · !1 !2 escolhe o time</td></tr>
+<tr><td>Festa da Dança</td><td>!w pulo · !s split · !a moonwalk · !d giro · !m onda · !e robô</td></tr>
+<tr><td>Escavação</td><td>!s desce · !a !d de lado · brilho = tesouro</td></tr>
+<tr><td>Rei do Morro</td><td>!a !d anda · !w pula · !m empurra · fique na coroa</td></tr>
+<tr><td>Pesca de Fóssil</td><td>!m joga a linha e puxa quando fisgar (ou !pescar / !puxa)</td></tr>
+<tr><td>Chuva de Meteoros</td><td>!a !d desvia · !w pula</td></tr>
+<tr><td>Terraforma</td><td>!w enche buraco (areia) · !s cava (derruba paredão) · número = zona</td></tr>
+<tr><td>Torneio</td><td>!m morde · !a !d anda · !w pula (fora do ringue: torça)</td></tr>
+<tr><td>Batata Quente</td><td>!m (ou !passa) joga a batata · !m nome escolhe</td></tr>
+<tr><td>Lado Certo</td><td>!a esquerda · !d direita (o lado rachado cai)</td></tr>
+<tr><td>Coral dos Dinos</td><td>5 pistas da esquerda para a direita: !a !s !d !f !g (várias: !asd), antes da nota chegar na linha</td></tr>
+</tbody></table></div>
+<h3 id="cmd-temas">Por tema (!ajuda tema)</h3><h4><code>!ajuda itens</code></h4><div class="rolar"><table><thead><tr><th>comando</th><th>o que faz</th></tr></thead><tbody>
+<tr><td><code>!inv</code></td><td>mochila</td></tr>
+<tr><td><code>!item N</code></td><td>tudo de um item (efeito e essência)</td></tr>
+<tr><td><code>!equipar N</code></td><td>veste o item N da mochila</td></tr>
+<tr><td><code>!best</code></td><td>veste os melhores</td></tr>
+<tr><td><code>!tirar</code></td><td>tira um item vestido</td></tr>
+<tr><td><code>!loja</code></td><td>mostra as ofertas da loja</td></tr>
+<tr><td><code>!comprar N</code></td><td>compra a oferta N da loja</td></tr>
+<tr><td><code>!forjar N</code></td><td>melhora o item N (+1)</td></tr>
+<tr><td><code>!fundir</code></td><td>(3 viram 1 melhor)</td></tr>
+<tr><td><code>!essencia</code></td><td>fogo (elemento na arma)</td></tr>
+<tr><td><code>!vender</code></td><td>tralha</td></tr>
+<tr><td><code>!vender</code></td><td>tudo</td></tr>
+<tr><td><code>!dar N nome</code></td><td>dá o item N de presente para alguém</td></tr>
+<tr><td><code>!mascote</code></td><td>lista e troca de mascote</td></tr>
+</tbody></table></div><h4><code>!ajuda social</code></h4><div class="rolar"><table><thead><tr><th>comando</th><th>o que faz</th></tr></thead><tbody>
+<tr><td><code>!morder nome</code></td><td>morde outro dino (sem nome: o mais perto)</td></tr>
+<tr><td><code>!toca !abraco !carona nome</code></td><td>toca aqui com outro dino; abraça outro dino; pega carona em outro dino</td></tr>
+<tr><td><code>!rank</code></td><td>(ossos, tempo, dias, fosseis)</td></tr>
+<tr><td><code>!conquistas</code></td><td>suas conquistas</td></tr>
+<tr><td><code>!colecao</code></td><td>sua coleção: peixes, colheitas, chefões e lendários</td></tr>
+<tr><td><code>!titulo N</code></td><td>lista seus títulos; !titulo N escolhe</td></tr>
+<tr><td><code>!recorde</code></td><td>as melhores runs da aventura sem fim</td></tr>
+</tbody></table></div><h4><code>!ajuda colecao</code></h4><div class="rolar"><table><thead><tr><th>comando</th><th>o que faz</th></tr></thead><tbody>
+<tr><td><code>!colecao</code></td><td>(ou !col) mostra sua coleção: peixes, colheitas, chefões e lendários</td></tr>
+<tr><td><code>!colecao</code></td><td>peixes detalha uma</td></tr>
+<tr><td></td><td>a cada 25% e a cada categoria completa vem um título</td></tr>
+<tr><td><code>!titulo</code></td><td>lista os seus</td></tr>
+<tr><td><code>!titulo N</code></td><td>escolhe o que aparece no seu dino</td></tr>
+</tbody></table></div><h4><code>!ajuda poderes</code></h4><div class="rolar"><table><thead><tr><th>comando</th><th>o que faz</th></tr></thead><tbody>
+<tr><td><code>!poder</code></td><td>(na aventura)</td></tr>
+<tr><td><code>!classe</code></td><td>(nível 30)</td></tr>
+<tr><td><code>!instrumento</code></td><td>(bardo)</td></tr>
+<tr><td><code>!vila</code></td><td>(obras da galera)</td></tr>
+<tr><td><code>!meteoro</code></td><td>(100)</td></tr>
+<tr><td><code>!terremoto</code></td><td>(200)</td></tr>
+<tr><td><code>!chefao</code></td><td>(300 ossos, a galera junta)</td></tr>
+</tbody></table></div><h4><code>!ajuda pesca</code></h4><div class="rolar"><table><thead><tr><th>comando</th><th>o que faz</th></tr></thead><tbody>
+<tr><td><code>!pesca</code></td><td>vai ao lago</td></tr>
+<tr><td><code>!m</code></td><td>puxa o peixe fisgado</td></tr>
+<tr><td><code>!a !d</code></td><td>andam na margem</td></tr>
+<tr><td><code>!isca</code></td><td>(vem da colheita)</td></tr>
+<tr><td><code>!dominio</code></td><td>seus marcos de domínio por planta e por peixe</td></tr>
+<tr><td><code>!peixes</code></td><td>coleção</td></tr>
+<tr><td><code>!vara</code></td><td>lista</td></tr>
+<tr><td><code>!vara N</code></td><td>compra</td></tr>
+<tr><td><code>!rede !lanca !covo</code></td><td>(nível 15, 30, 45)</td></tr>
+<tr><td><code>!petrecho</code></td><td>compra o equipamento da forma de pescar</td></tr>
+<tr><td><code>!carretilha !anzol !bone</code></td><td>melhoram</td></tr>
+<tr><td><code>!ceva</code></td><td>atrai peixe</td></tr>
+<tr><td><code>!viveiro</code></td><td>guarda sozinho</td></tr>
+<tr><td><code>!armar</code></td><td>1 ou 2 (12 h, 24 h)</td></tr>
+<tr><td><code>!hub</code></td><td>volta</td></tr>
+</tbody></table></div><h4><code>!ajuda fazenda</code></h4><div class="rolar"><table><thead><tr><th>comando</th><th>o que faz</th></tr></thead><tbody>
+<tr><td><code>!fazenda</code></td><td>(no HUB leva todo mundo)</td></tr>
+<tr><td><code>!planta</code></td><td>lista</td></tr>
+<tr><td><code>!planta N</code></td><td>lista as plantas; !planta N planta</td></tr>
+<tr><td><code>!rega</code></td><td>(a cada 10 min)</td></tr>
+<tr><td><code>!colhe</code></td><td>colhe o que estiver pronto</td></tr>
+<tr><td><code>!aduba</code></td><td>põe adubo num canteiro</td></tr>
+<tr><td><code>!bolsa</code></td><td>mostra adubos, iscas, marmitas e essências</td></tr>
+<tr><td><code>!dominio</code></td><td>seus marcos de domínio por planta e por peixe</td></tr>
+<tr><td><code>!replantar</code></td><td>liga ou desliga o replantar sozinho</td></tr>
+<tr><td><code>!canteiro</code></td><td>compra mais um canteiro</td></tr>
+<tr><td><code>!aspersor</code></td><td>compra ou melhora o aspersor (rega sozinho)</td></tr>
+<tr><td><code>!silo</code></td><td>compra ou melhora o silo (colhe e replanta sozinho)</td></tr>
+<tr><td><code>!enxada !regador !chapeu</code></td><td>lista e compra enxadas; lista e compra regadores; lista e compra chapéus da fazenda</td></tr>
+<tr><td></td><td>valem em qualquer lugar, e cresce até com a live desligada</td></tr>
+</tbody></table></div><h4><code>!ajuda jogos</code></h4><div class="rolar"><table><thead><tr><th>comando</th><th>o que faz</th></tr></thead><tbody>
+<tr><td><code>!jornada</code></td><td>começa a aventura</td></tr>
+<tr><td><code>!pesca</code></td><td>vai ao lago</td></tr>
+<tr><td><code>!fazenda</code></td><td>leva a galera para a fazenda (no HUB) ou mostra seus canteiros</td></tr>
+<tr><td><code>!minigame</code></td><td>abre um minijogo (só quando alguém pede)</td></tr>
+<tr><td><code>!auto</code></td><td>joga sozinho nos jogos</td></tr>
+</tbody></table></div>
+<h3 id="cmd-custos">Comandos que custam ossos</h3><div class="rolar"><table><thead><tr><th>comando</th><th>custo</th><th>onde</th></tr></thead><tbody>
+<tr><td><code>!coxinha</code></td><td>5 ossos</td><td>cura o dino</td></tr>
+<tr><td><code>!meteoro</code></td><td>100 ossos</td><td>HUB (um a cada 20 s)</td></tr>
+<tr><td><code>!terremoto</code></td><td>200 ossos</td><td>HUB (um a cada 20 s)</td></tr>
+<tr><td><code>!chefao</code></td><td>300 ossos</td><td>HUB: chama o Chefão Mundial (ele também aparece sozinho a cada 25 min)</td></tr>
+<tr><td><code>!classe</code></td><td>500 ossos</td><td>só para TROCAR de classe (a primeira escolha é grátis)</td></tr>
+<tr><td><code>!instrumento</code></td><td>25 ossos</td><td>só para TROCAR de instrumento (a primeira escolha é grátis)</td></tr>
+</tbody></table></div>
+<h3 id="cmd-todos">Todos os comandos e sinônimos</h3><p>Qualquer um dos sinônimos funciona igual. Erro de uma letra também costuma ser entendido (!colher, !coolher).</p><div class="rolar"><table><thead><tr><th>comando</th><th>também vale</th><th>o que faz</th></tr></thead><tbody>
+<tr><td><code>!roar</code></td><td>!rawr !rugir !rawlr</td><td>entra no jogo (seu dino aparece) e ruge</td></tr>
+<tr><td><code>!morder</code></td><td>!bite !nhac !duelo</td><td>morde outro dino (sem nome: o mais perto)</td></tr>
+<tr><td><code>!toca</code></td><td>!tocaqui !highfive !hi5</td><td>toca aqui com outro dino</td></tr>
+<tr><td><code>!abraco</code></td><td>!abraço !abracar !abraçar !hug</td><td>abraça outro dino</td></tr>
+<tr><td><code>!carona</code></td><td>!montar !cavalinho</td><td>pega carona em outro dino</td></tr>
+<tr><td><code>!classe</code></td><td>!class !classes</td><td>mostra ou escolhe a classe</td></tr>
+<tr><td><code>!instrumento</code></td><td>!instrumentos !instrument !inst</td><td>mostra ou escolhe o instrumento do bardo</td></tr>
+<tr><td><code>!ficha</code></td><td>!dino</td><td>ficha completa do dino na tela</td></tr>
+<tr><td><code>!stats</code></td><td>!status !st</td><td>cartão de status em cima do dino</td></tr>
+<tr><td><code>!ossos</code></td><td>!bones</td><td>mostra seu saldo de ossos</td></tr>
+<tr><td><code>!coxinha</code></td><td>!comer</td><td>come uma coxinha e cura</td></tr>
+<tr><td><code>!pular</code></td><td></td><td>pula</td></tr>
+<tr><td><code>!jornada</code></td><td>!aventura !expedicao !expedição</td><td>começa a aventura</td></tr>
+<tr><td><code>!minigame</code></td><td>!minijogo !jogar !comecar !começar</td><td>abre a votação de um minijogo (no HUB)</td></tr>
+<tr><td><code>!inv</code></td><td>!inventario !inventário !itens !mochila !bag</td><td>abre a mochila na tela</td></tr>
+<tr><td><code>!equipar</code></td><td>!usar !vestir !equip</td><td>veste o item N da mochila</td></tr>
+<tr><td><code>!tirar</code></td><td>!desequipar !remover</td><td>tira um item vestido</td></tr>
+<tr><td><code>!best</code></td><td>!melhores !melhor !otimizar !autoequip</td><td>veste o melhor item de cada lugar do corpo</td></tr>
+<tr><td><code>!item</code></td><td>!info</td><td>tudo de um item da mochila</td></tr>
+<tr><td><code>!vender</code></td><td>!vende !sell !vendo</td><td>vende o item N por metade do preço (tralha: os comuns fora do corpo; tudo: menos o vestido e os lendários)</td></tr>
+<tr><td><code>!dar</code></td><td>!doar !presente !presentear !give</td><td>dá o item N de presente para alguém</td></tr>
+<tr><td><code>!loja</code></td><td>!shop</td><td>mostra as ofertas da loja</td></tr>
+<tr><td><code>!comprar</code></td><td>!compra !compre !buy</td><td>compra a oferta N da loja</td></tr>
+<tr><td><code>!forjar</code></td><td>!forja !melhorar !upar</td><td>melhora o item N (+1)</td></tr>
+<tr><td><code>!fundir</code></td><td>!fusao !fusão !funde !juntar</td><td>3 itens da mesma raridade viram 1 da raridade acima</td></tr>
+<tr><td><code>!rank</code></td><td>!ranking !top</td><td>ranking (nível, ossos, tempo, dias, fósseis)</td></tr>
+<tr><td><code>!poder</code></td><td>!especial !power !skill !e</td><td>o próximo ataque sai como poder especial</td></tr>
+<tr><td><code>!recorde</code></td><td>!recordes !runs !record</td><td>as melhores runs da aventura sem fim</td></tr>
+<tr><td><code>!ajuda</code></td><td>!help !comandos !commands</td><td>lista os comandos (!ajuda tema detalha)</td></tr>
+<tr><td><code>!guia</code></td><td>!guide !wiki !site</td><td>manda o endereço deste guia</td></tr>
+<tr><td><code>!chefao</code></td><td>!chefão !boss !raid</td><td>chama o Chefão Mundial no HUB</td></tr>
+<tr><td><code>!auto</code></td><td>!idle !afk !automatico !automático</td><td>liga o modo automático (o dino joga sozinho)</td></tr>
+<tr><td><code>!dauto</code></td><td>!desauto !autooff !semauto !noauto</td><td>desliga o modo automático</td></tr>
+<tr><td><code>!mascote</code></td><td>!mascotes !pet !pets !bichinho</td><td>lista e troca de mascote</td></tr>
+<tr><td><code>!conquistas</code></td><td>!conquista !badges</td><td>suas conquistas</td></tr>
+<tr><td><code>!titulo</code></td><td>!título !titulos !títulos</td><td>lista seus títulos; !titulo N escolhe</td></tr>
+<tr><td><code>!meteoro</code></td><td>!meteor !meteorito</td><td>faz cair um meteoro no HUB</td></tr>
+<tr><td><code>!terremoto</code></td><td>!tremor !earthquake</td><td>faz a terra tremer no HUB</td></tr>
+<tr><td><code>!pesca</code></td><td>!pescaria !lago !fish</td><td>leva a galera para pescar no lago</td></tr>
+<tr><td><code>!hub</code></td><td>!voltar !sair</td><td>volta para o HUB</td></tr>
+<tr><td><code>!fazenda</code></td><td>!farm !roça !roca !horta !sitio !sítio</td><td>leva a galera para a fazenda (no HUB) ou mostra seus canteiros</td></tr>
+<tr><td><code>!planta</code></td><td>!plantar !semear !plantas</td><td>lista as plantas; !planta N planta</td></tr>
+<tr><td><code>!rega</code></td><td>!regar !water</td><td>rega os canteiros (adianta o tempo)</td></tr>
+<tr><td><code>!colhe</code></td><td>!colher !colheita !harvest</td><td>colhe o que estiver pronto</td></tr>
+<tr><td><code>!canteiro</code></td><td>!canteiros</td><td>compra mais um canteiro</td></tr>
+<tr><td><code>!aspersor</code></td><td>!aspersores !irrigador !sprinkler</td><td>compra ou melhora o aspersor (rega sozinho)</td></tr>
+<tr><td><code>!silo</code></td><td>!silos !celeiro_silo</td><td>compra ou melhora o silo (colhe e replanta sozinho)</td></tr>
+<tr><td><code>!bolsa</code></td><td>!sacola !consumiveis !consumíveis</td><td>mostra adubos, iscas, marmitas e essências</td></tr>
+<tr><td><code>!aduba</code></td><td>!adubar !adubo !fertilizar !fertilizante</td><td>põe adubo num canteiro</td></tr>
+<tr><td><code>!isca</code></td><td>!iscas !bait</td><td>lista e escolhe a isca da pesca</td></tr>
+<tr><td><code>!marmita</code></td><td>!marmitas !lanche</td><td>lista as marmitas; na aventura, come uma</td></tr>
+<tr><td><code>!vila</code></td><td>!obra !obras !village</td><td>mostra a obra da vila e doa ossos</td></tr>
+<tr><td><code>!dominio</code></td><td>!domínio !dominios !domínios !maestria !mastery</td><td>seus marcos de domínio por planta e por peixe</td></tr>
+<tr><td><code>!replantar</code></td><td>!replanta !replante</td><td>liga ou desliga o replantar sozinho</td></tr>
+<tr><td><code>!rede</code></td><td>!tarrafa</td><td>pesca com rede</td></tr>
+<tr><td><code>!lanca</code></td><td>!lança !arpao !arpão</td><td>pesca com lança</td></tr>
+<tr><td><code>!covo</code></td><td>!armadilha</td><td>pesca com covo</td></tr>
+<tr><td><code>!petrecho</code></td><td>!petrechos !apetrecho</td><td>compra o equipamento da forma de pescar</td></tr>
+<tr><td><code>!essencia</code></td><td>!essência !essencias !essências !elemento !elementos !fraqueza</td><td>põe um elemento num item; sem nada, lista e diz a fraqueza da região</td></tr>
+<tr><td><code>!vincular</code></td><td>!vincula !link</td><td>junta o dino do YouTube com o da Twitch</td></tr>
+<tr><td><code>!enxada</code></td><td>!enxadas</td><td>lista e compra enxadas</td></tr>
+<tr><td><code>!regador</code></td><td>!regadores</td><td>lista e compra regadores</td></tr>
+<tr><td><code>!chapeu</code></td><td>!chapéu !chapeus !chapéus</td><td>lista e compra chapéus da fazenda</td></tr>
+<tr><td><code>!peixes</code></td><td>!peixe !aquario !aquário</td><td>sua coleção de peixes</td></tr>
+<tr><td><code>!colecao</code></td><td>!coleção !colecoes !coleções !col !museu !collection</td><td>sua coleção: peixes, colheitas, chefões e lendários</td></tr>
+<tr><td><code>!vara</code></td><td>!varas !rod</td><td>lista as varas; !vara N compra ou troca</td></tr>
+<tr><td><code>!carretilha</code></td><td>!carretilhas !molinete !reel</td><td>lista e compra carretilhas</td></tr>
+<tr><td><code>!anzol</code></td><td>!anzois !anzóis !hook</td><td>lista e compra anzóis</td></tr>
+<tr><td><code>!bone</code></td><td>!boné !bone_pesca</td><td>lista e compra bonés de pesca</td></tr>
+<tr><td><code>!ceva</code></td><td>!cevas !engodo</td><td>compra ou melhora a ceva</td></tr>
+<tr><td><code>!viveiro</code></td><td>!viveiros !tanque</td><td>mostra o viveiro; !viveiro vender ou soltar</td></tr>
+<tr><td><code>!armar</code></td><td>!recolher !recolhe !espinhel</td><td>arma uma armadilha (1 ou 2); sem nada, recolhe as prontas</td></tr>
+<tr><td><code>!update</code></td><td>!updates !novidades !novidade !atualizacao !atualização !patch</td><td>o que mudou no último update</td></tr>
+<tr><td><code>!ideia</code></td><td>!ideias !feedback !sugestao !sugestão !sugerir</td><td>manda sua ideia para o jogo</td></tr>
+</tbody></table></div><p class="topo"><a href="#indice">voltar ao índice</a></p></section>
+<section id="classes"><h2>Classes</h2><p>No nível <b>30</b> o dino escolhe uma classe com <code>!classe nome</code>. A primeira escolha é grátis; trocar custa <b>500 ossos</b>. Cada nível depois da escolha vai para os status da classe. As habilidades básicas saem sozinhas na aventura e o poder forte sai com <code>!poder</code> (recarga de 14 s).</p><h3 id="classes-lista">As classes</h3><div class="rolar"><table><thead><tr><th>classe</th><th>o que faz</th><th>status</th><th>habilidades</th><th>poder forte</th></tr></thead><tbody>
+<tr><td><span style="color:#b48aff">MAGO</span></td><td>magias de fogo, gelo e raio; ataca de longe</td><td>melhores status: INT &gt; FOR · para aguentar: DEF, VID · quase não ajudam: AGI, DES</td><td>BOLA DE FOGO, ESCUDO ARCANO, RAIO DE GELO</td><td>CHUVA DE METEOROS</td></tr>
+<tr><td><span style="color:#ff6a5a">GUERREIRO</span></td><td>segura os bichos e bate de perto</td><td>melhores status: FOR &gt; AGI · para aguentar: DEF, VID · quase não ajudam: DES, INT</td><td>VEM!, GOLPE GIRATÓRIO, GRITO DE GUERRA</td><td>INVESTIDA</td></tr>
+<tr><td><span style="color:#5ad28a">LADINO</span></td><td>teleporta, envenena e põe armadilha</td><td>melhores status: FOR &gt; DES · para aguentar: DEF, VID · quase não ajudam: AGI, INT</td><td>TELEPORTE, MARCADO!, ARMADILHA</td><td>SUMIÇO</td></tr>
+<tr><td><span style="color:#ffb43a">CHEF</span></td><td>frigideira na mão; frita coxinha que cura o bando</td><td>melhores status: INT &gt; FOR &gt; AGI · para aguentar: VID, DEF · quase não ajudam: DES</td><td>COMIDA!, ÓLEO QUENTE</td><td>BANQUETE</td></tr>
+<tr><td><span style="color:#e8c84a">CONSTRUTOR</span></td><td>ergue muro, torre e fogueira que fortalecem o bando</td><td>melhores status: DEF &gt; AGI &gt; FOR · para aguentar: VID · quase não ajudam: DES, INT</td><td>TORRE, MURO, TOTEM, FOGUEIRA</td><td>CATAPULTA</td></tr>
+<tr><td><span style="color:#ff7ac8">BARDO</span></td><td>toca um instrumento (!instrumento) que fortalece o bando</td><td>melhores status: DES &gt; AGI &gt; FOR · para aguentar: VID, DEF · quase não ajudam: INT</td><td>CANÇÃO, NOTA, DISSONÂNCIA</td><td>SHOW</td></tr>
+</tbody></table></div>
+<h3 id="classes-bardo">Instrumentos do bardo</h3><p>Padrão: GUITARRA. Trocar custa 25 ossos (a primeira escolha é grátis).</p><div class="rolar"><table><thead><tr><th>instrumento</th><th>a canção faz</th><th>exemplo</th></tr></thead><tbody>
+<tr><td><span style="color:#ff5a4a">GUITARRA</span></td><td>o bando bate 15% mais forte</td><td>!instrumento guitarra</td></tr>
+<tr><td><span style="color:#ffc23a">SAXOFONE</span></td><td>o bando ataca 18% mais rápido</td><td>!instrumento saxofone</td></tr>
+<tr><td><span style="color:#c8a070">BANJO</span></td><td>o bando leva 15% menos dano</td><td>!instrumento banjo</td></tr>
+<tr><td><span style="color:#6ae8c8">FLAUTA</span></td><td>cura 1,5% da vida do bando por segundo</td><td>!instrumento flauta</td></tr>
+<tr><td><span style="color:#b07aff">TAMBOR</span></td><td>tum que empurra e atordoa os bichos colados no bando</td><td>!instrumento tambor</td></tr>
+</tbody></table></div>
+<h3 id="classes-itens">Itens de classe</h3><p>Só caem para quem é da classe e só aparecem na loja dela (1 oferta a mais). Saem 3x mais que um item comum da mesma raridade.</p><div class="rolar"><table><thead><tr><th>item</th><th>classe</th><th>lugar</th><th>raridade</th><th>bônus</th></tr></thead><tbody>
+<tr><td>Cajado Arcano</td><td>MAGO</td><td>arma</td><td><span style="color:#4aa8ff">raro</span></td><td>INT +4, DES +1</td></tr>
+<tr><td>Chapéu de Mago</td><td>MAGO</td><td>chapéu</td><td><span style="color:#b46cff">épico</span></td><td>INT +6, VID +2</td></tr>
+<tr><td>Espadão</td><td>GUERREIRO</td><td>arma</td><td><span style="color:#4aa8ff">raro</span></td><td>FOR +4, DEF +1</td></tr>
+<tr><td>Elmo de Guerra</td><td>GUERREIRO</td><td>chapéu</td><td><span style="color:#b46cff">épico</span></td><td>DEF +5, VID +3</td></tr>
+<tr><td>Adaga Venenosa</td><td>LADINO</td><td>arma</td><td><span style="color:#4aa8ff">raro</span></td><td>DES +3, AGI +2</td></tr>
+<tr><td>Capuz das Sombras</td><td>LADINO</td><td>chapéu</td><td><span style="color:#b46cff">épico</span></td><td>AGI +5, DES +3</td></tr>
+<tr><td>Frigideira</td><td>CHEF</td><td>arma</td><td><span style="color:#4aa8ff">raro</span></td><td>VID +3, FOR +2</td></tr>
+<tr><td>Touca de Chef</td><td>CHEF</td><td>chapéu</td><td><span style="color:#b46cff">épico</span></td><td>VID +5, INT +3</td></tr>
+<tr><td>Martelo de Obra</td><td>CONSTRUTOR</td><td>arma</td><td><span style="color:#4aa8ff">raro</span></td><td>FOR +3, DEF +2</td></tr>
+<tr><td>Capacete de Obra</td><td>CONSTRUTOR</td><td>chapéu</td><td><span style="color:#b46cff">épico</span></td><td>DEF +5, DES +3</td></tr>
+<tr><td>Batuta de Maestro</td><td>BARDO</td><td>arma</td><td><span style="color:#4aa8ff">raro</span></td><td>DES +3, AGI +2</td></tr>
+<tr><td>Chapéu de Bardo</td><td>BARDO</td><td>chapéu</td><td><span style="color:#b46cff">épico</span></td><td>DES +5, AGI +3</td></tr>
+</tbody></table></div><p class="topo"><a href="#indice">voltar ao índice</a></p></section>
+<section id="pesca"><h2>Pesca</h2><h3 id="pesca-como">Como funciona</h3><p><code>!pesca</code> leva a galera ao lago. Cada dino pesca sozinho; quando um peixe fisga, ele se debate de 14 a 26 s e o dono manda <code>!m</code> para puxar (os grandes pedem 2 ou 3). Sem peixe fisgado, o <code>!m</code> faz tropeçar e ficar 10 s secando. A espera até a mordida vai de 35 a 90 s (quem falou no chat há pouco espera 60% disso). Coisas estranhas vêm no lugar do peixe em 7% das vezes.</p><div class="rolar"><table><thead><tr><th>raridade</th><th>chance base</th><th>XP de pesca</th><th>o !auto puxa</th></tr></thead><tbody>
+<tr><td><span style="color:#8b91a6">lixo</span></td><td>6%</td><td>2</td><td>50%</td></tr>
+<tr><td><span style="color:#ffffff">comum</span></td><td>56%</td><td>6</td><td>50%</td></tr>
+<tr><td><span style="color:#6ce06c">incomum</span></td><td>24%</td><td>12</td><td>12%</td></tr>
+<tr><td><span style="color:#40b0ff">raro</span></td><td>10%</td><td>28</td><td>5%</td></tr>
+<tr><td><span style="color:#c070ff">épico</span></td><td>3,4%</td><td>70</td><td>2%</td></tr>
+<tr><td><span style="color:#ffd23a">lendário</span></td><td>0,6%</td><td>180</td><td>0,6%</td></tr>
+</tbody></table></div><p class="nota">Chance base com a vara inicial e sem isca; varas, anzóis e iscas aumentam as raras. A chuva multiplica por 2,5 os peixes que gostam de chuva.</p>
+<h3 id="pesca-niveis">Níveis de pesca</h3><p>O nível de pesca vai de 1 a 100. Cada peixe dá XP de pesca pela raridade (x0,8 a x1,4 pelo tamanho) e o dino ainda ganha 50% disso no nível normal.</p><div class="rolar"><table><thead><tr><th>nível</th><th>XP para subir</th><th>XP total desde o 1</th></tr></thead><tbody>
+<tr><td>1 → 2</td><td>30</td><td>30</td></tr>
+<tr><td>2 → 3</td><td>90</td><td>120</td></tr>
+<tr><td>3 → 4</td><td>180</td><td>300</td></tr>
+<tr><td>4 → 5</td><td>300</td><td>600</td></tr>
+<tr><td>5 → 6</td><td>450</td><td>1.050</td></tr>
+<tr><td>6 → 7</td><td>630</td><td>1.680</td></tr>
+<tr><td>7 → 8</td><td>840</td><td>2.520</td></tr>
+<tr><td>8 → 9</td><td>1.080</td><td>3.600</td></tr>
+<tr><td>9 → 10</td><td>1.350</td><td>4.950</td></tr>
+<tr><td>10 → 11</td><td>1.650</td><td>6.600</td></tr>
+<tr><td>15 → 16</td><td>1.775</td><td>15.225</td></tr>
+<tr><td>20 → 21</td><td>1.900</td><td>24.475</td></tr>
+<tr><td>25 → 26</td><td>2.025</td><td>34.350</td></tr>
+<tr><td>30 → 31</td><td>2.150</td><td>44.850</td></tr>
+<tr><td>35 → 36</td><td>2.275</td><td>55.975</td></tr>
+<tr><td>40 → 41</td><td>2.400</td><td>67.725</td></tr>
+<tr><td>45 → 46</td><td>2.525</td><td>80.100</td></tr>
+<tr><td>50 → 51</td><td>2.650</td><td>93.100</td></tr>
+<tr><td>55 → 56</td><td>2.775</td><td>106.725</td></tr>
+<tr><td>60 → 61</td><td>2.900</td><td>120.975</td></tr>
+<tr><td>65 → 66</td><td>3.025</td><td>135.850</td></tr>
+<tr><td>70 → 71</td><td>3.150</td><td>151.350</td></tr>
+<tr><td>75 → 76</td><td>3.275</td><td>167.475</td></tr>
+<tr><td>80 → 81</td><td>3.400</td><td>184.225</td></tr>
+<tr><td>85 → 86</td><td>3.525</td><td>201.600</td></tr>
+<tr><td>90 → 91</td><td>3.650</td><td>219.600</td></tr>
+<tr><td>95 → 96</td><td>3.775</td><td>238.225</td></tr>
+<tr><td>99 → 100</td><td>3.875</td><td>253.575</td></tr>
+</tbody></table></div><h4>O que abre em cada nível</h4><div class="rolar"><table><thead><tr><th>nível</th><th>libera</th></tr></thead><tbody>
+<tr><td>3</td><td>Armadilha de Noite (!armar)</td></tr>
+<tr><td>4</td><td>Vara de Fibra (!vara)</td></tr>
+<tr><td>5</td><td>Carretilha de Lata (!carretilha) · Anzol de Osso (!anzol) · Boné de Lona (!bone)</td></tr>
+<tr><td>8</td><td>Vara de Carbono (!vara) · Ceva de Milho (!ceva) · Chapéu de Palha (!petrecho)</td></tr>
+<tr><td>10</td><td>Viveiro de Bambu (!viveiro) · Armadilha Funda (!armar)</td></tr>
+<tr><td>12</td><td>Carretilha de Bronze (!carretilha) · Anzol de Prata (!anzol) · Boné do Rio (!bone)</td></tr>
+<tr><td>14</td><td>Vara de Osso de Rex (!vara)</td></tr>
+<tr><td>15</td><td>forma Rede (!rede)</td></tr>
+<tr><td>18</td><td>Ceva de Minhoca (!ceva)</td></tr>
+<tr><td>19</td><td>Chapéu de Pescador (!petrecho)</td></tr>
+<tr><td>22</td><td>Vara Estelar (!vara) · Viveiro de Rede (!viveiro)</td></tr>
+<tr><td>25</td><td>Carretilha de Concha (!carretilha) · Anzol de Ouro (!anzol) · Boné de Escamas (!bone)</td></tr>
+<tr><td>30</td><td>Vara de Coral (!vara) · forma Lança (!lanca)</td></tr>
+<tr><td>34</td><td>Máscara de Mergulho (!petrecho)</td></tr>
+<tr><td>35</td><td>Ceva Brilhante (!ceva)</td></tr>
+<tr><td>40</td><td>Vara da Geleira (!vara) · Viveiro de Pedra (!viveiro)</td></tr>
+<tr><td>45</td><td>Carretilha do Trovão (!carretilha) · Anzol de Âmbar Antigo (!anzol) · Boné do Rei Pirarucu (!bone) · forma Covo (!covo)</td></tr>
+<tr><td>49</td><td>Mochila do Covo (!petrecho)</td></tr>
+<tr><td>50</td><td>Vara do Meteoro (!vara)</td></tr>
+<tr><td>62</td><td>Vara Abissal (!vara)</td></tr>
+<tr><td>75</td><td>Vara do Trovão (!vara)</td></tr>
+<tr><td>90</td><td>Vara do Rex Dourado (!vara)</td></tr>
+</tbody></table></div>
+<h3 id="pesca-varas">Varas (!vara)</h3><div class="rolar"><table><thead><tr><th>vara</th><th>nível</th><th>preço</th><th>sorte nas raras</th><th>tempo de espera</th><th>tempo a mais para puxar</th><th>peixe especial</th></tr></thead><tbody>
+<tr><td><span style="color:#c8a050">Vara de Bambu</span></td><td>1</td><td>grátis</td><td>x1</td><td>100%</td><td>+0 s</td><td>x1</td></tr>
+<tr><td><span style="color:#40b0ff">Vara de Fibra</span></td><td>4</td><td>300 ossos</td><td>x1,3</td><td>85%</td><td>+1 s</td><td>x1,2</td></tr>
+<tr><td><span style="color:#a2a2a5">Vara de Carbono</span></td><td>8</td><td>1.200 ossos</td><td>x1,7</td><td>72%</td><td>+2 s</td><td>x1,5</td></tr>
+<tr><td><span style="color:#f0e8d0">Vara de Osso de Rex</span></td><td>14</td><td>4.000 ossos</td><td>x2,3</td><td>62%</td><td>+3 s</td><td>x2</td></tr>
+<tr><td><span style="color:#c070ff">Vara Estelar</span></td><td>22</td><td>12.000 ossos</td><td>x3,2</td><td>52%</td><td>+4 s</td><td>x3</td></tr>
+<tr><td><span style="color:#ff6a9a">Vara de Coral</span></td><td>30</td><td>22.000 ossos</td><td>x3,5</td><td>50%</td><td>+4,5 s</td><td>x3,2</td></tr>
+<tr><td><span style="color:#a8e8ff">Vara da Geleira</span></td><td>40</td><td>36.000 ossos</td><td>x3,8</td><td>48%</td><td>+5 s</td><td>x3,4</td></tr>
+<tr><td><span style="color:#bca6c3">Vara do Meteoro</span></td><td>50</td><td>55.000 ossos</td><td>x4,1</td><td>46%</td><td>+5,5 s</td><td>x3,7</td></tr>
+<tr><td><span style="color:#a69fca">Vara Abissal</span></td><td>62</td><td>80.000 ossos</td><td>x4,5</td><td>44%</td><td>+6 s</td><td>x4</td></tr>
+<tr><td><span style="color:#ffe14f">Vara do Trovão</span></td><td>75</td><td>110.000 ossos</td><td>x4,9</td><td>42%</td><td>+6,5 s</td><td>x4,4</td></tr>
+<tr><td><span style="color:#ffd23a">Vara do Rex Dourado</span></td><td>90</td><td>160.000 ossos</td><td>x5,4</td><td>40%</td><td>+7 s</td><td>x5</td></tr>
+</tbody></table></div><p class="nota">Compre com <code>!vara N</code>. "Tempo de espera" é quanto do tempo normal o peixe demora para morder.</p>
+<h3 id="pesca-ferramentas">Carretilhas, anzóis e bonés</h3><h4>Carretilhas (!carretilha)</h4><div class="rolar"><table><thead><tr><th>carretilha</th><th>nível</th><th>preço</th><th>tempo a mais para puxar</th><th>chance do !auto puxar</th></tr></thead><tbody>
+<tr><td><span style="color:#8a8a90">Carretilha Velha</span></td><td>1</td><td>grátis</td><td>+0 s</td><td>x1</td></tr>
+<tr><td><span style="color:#c8c8d0">Carretilha de Lata</span></td><td>5</td><td>2.500 ossos</td><td>+1 s</td><td>x1,05</td></tr>
+<tr><td><span style="color:#d08a40">Carretilha de Bronze</span></td><td>12</td><td>8.000 ossos</td><td>+2 s</td><td>x1,1</td></tr>
+<tr><td><span style="color:#ffc0d8">Carretilha de Concha</span></td><td>25</td><td>22.000 ossos</td><td>+3 s</td><td>x1,15</td></tr>
+<tr><td><span style="color:#ffe14f">Carretilha do Trovão</span></td><td>45</td><td>100.000 ossos</td><td>+4 s</td><td>x1,2</td></tr>
+</tbody></table></div><h4>Anzóis (!anzol)</h4><div class="rolar"><table><thead><tr><th>anzol</th><th>nível</th><th>preço</th><th>raro, épico e lendário</th></tr></thead><tbody>
+<tr><td><span style="color:#ff3a3a">Anzol de Ferro</span></td><td>1</td><td>grátis</td><td>x1</td></tr>
+<tr><td><span style="color:#e0b070">Anzol de Osso</span></td><td>5</td><td>3.000 ossos</td><td>x1,04</td></tr>
+<tr><td><span style="color:#d8e8f0">Anzol de Prata</span></td><td>12</td><td>10.000 ossos</td><td>x1,08</td></tr>
+<tr><td><span style="color:#ffd23a">Anzol de Ouro</span></td><td>25</td><td>28.000 ossos</td><td>x1,12</td></tr>
+<tr><td><span style="color:#ff9a2a">Anzol de Âmbar Antigo</span></td><td>45</td><td>120.000 ossos</td><td>x1,18</td></tr>
+</tbody></table></div><h4>Bonés (!bone)</h4><div class="rolar"><table><thead><tr><th>boné</th><th>nível</th><th>preço</th><th>peixe especial</th><th>XP de pesca</th></tr></thead><tbody>
+<tr><td><span style="color:#7a7a6a">Boné Furado</span></td><td>1</td><td>grátis</td><td>x1</td><td>x1</td></tr>
+<tr><td><span style="color:#4a8ad0">Boné de Lona</span></td><td>5</td><td>3.500 ossos</td><td>x1,04</td><td>x1,04</td></tr>
+<tr><td><span style="color:#3ab08a">Boné do Rio</span></td><td>12</td><td>11.000 ossos</td><td>x1,08</td><td>x1,08</td></tr>
+<tr><td><span style="color:#c070ff">Boné de Escamas</span></td><td>25</td><td>30.000 ossos</td><td>x1,12</td><td>x1,12</td></tr>
+<tr><td><span style="color:#ff5030">Boné do Rei Pirarucu</span></td><td>45</td><td>130.000 ossos</td><td>x1,18</td><td>x1,15</td></tr>
+</tbody></table></div>
+<h3 id="pesca-formas">Formas de pescar e petrechos</h3><div class="rolar"><table><thead><tr><th>forma</th><th>nível</th><th>como é</th><th>espera</th><th>XP</th></tr></thead><tbody>
+<tr><td><code>!vara</code> Vara</td><td>1</td><td>a de sempre: !m puxa</td><td>x1</td><td>x1</td></tr>
+<tr><td><code>!rede</code> Rede</td><td>15</td><td>vem de 1 a 3 peixes pequenos de uma vez (nunca os grandes); !m puxa</td><td>x1,25</td><td>x0,75</td></tr>
+<tr><td><code>!lanca</code> Lança</td><td>30</td><td>só em cima de sombra de peixe: mais raro e maior; !m espeta</td><td>x0,45</td><td>x1,5</td></tr>
+<tr><td><code>!covo</code> Covo</td><td>45</td><td>fica na água e pega sozinho, devagar, sem !m (nunca os grandes)</td><td>x2,4</td><td>x0,5</td></tr>
+</tbody></table></div><h4>Petrechos (!petrecho)</h4><div class="rolar"><table><thead><tr><th>petrecho</th><th>forma</th><th>nível</th><th>preço</th><th>efeito</th></tr></thead><tbody>
+<tr><td>Chapéu de Palha</td><td>Vara</td><td>8</td><td>3.000 ossos</td><td>o peixe morde 5% antes</td></tr>
+<tr><td>Chapéu de Pescador</td><td>Rede</td><td>19</td><td>8.000 ossos</td><td>a rede vem mais cheia</td></tr>
+<tr><td>Máscara de Mergulho</td><td>Lança</td><td>34</td><td>18.000 ossos</td><td>peixe especial vem 30% mais</td></tr>
+<tr><td>Mochila do Covo</td><td>Covo</td><td>49</td><td>35.000 ossos</td><td>o covo enche 12% antes</td></tr>
+</tbody></table></div>
+<h3 id="pesca-iscas">Iscas (!isca)</h3><p>As iscas vêm da colheita da fazenda (chance por canteiro colhido). Cada uma vale 5 peixes. Cabem 20 de cada na bolsa; 3 lixos pescados viram 1 adubo.</p><div class="rolar"><table><thead><tr><th>isca</th><th>efeito</th><th>vem de</th></tr></thead><tbody>
+<tr><td>Minhoca</td><td>o peixe morde antes</td><td>Samambaia (12%)</td></tr>
+<tr><td>Rodela de Cenoura</td><td>+50% de XP de pesca</td><td>Cenoura (18%)</td></tr>
+<tr><td>Massa de Milho</td><td>quase não vem lixo</td><td>Milho (28%)</td></tr>
+<tr><td>Doce de Abóbora</td><td>peixe raro vem 2x mais</td><td>Abóbora (50%)</td></tr>
+<tr><td>Polpa de Cacto</td><td>peixe especial vem 2,5x mais</td><td>Cacto de Cristal (70%)</td></tr>
+<tr><td>Pétala de Vulcão</td><td>épico e lendário vêm 2,5x mais</td><td>Flor do Vulcão (80%), Árvore de Âmbar (100%), Lírio da Lua (100%)</td></tr>
+</tbody></table></div>
+<h3 id="pesca-ceva">Ceva (!ceva)</h3><p>Comida jogada na água que atrai peixe sozinha, também com a live desligada: no lago aparece uma sombra de peixe na boia de tempos em tempos; fora dele junta sombras que saem todas quando você volta.</p><div class="rolar"><table><thead><tr><th>ceva</th><th>nível</th><th>preço</th><th>covo espera</th><th>sombra no lago a cada</th><th>fora do lago junta 1 a cada</th><th>guarda até</th></tr></thead><tbody>
+<tr><td><span style="color:#ffd040">Ceva de Milho</span></td><td>8</td><td>6.000 ossos</td><td>85%</td><td>300 s</td><td>4 h</td><td>3 sombras</td></tr>
+<tr><td><span style="color:#d86a6a">Ceva de Minhoca</span></td><td>18</td><td>20.000 ossos</td><td>72%</td><td>220 s</td><td>3 h</td><td>5 sombras</td></tr>
+<tr><td><span style="color:#7affe0">Ceva Brilhante</span></td><td>35</td><td>90.000 ossos</td><td>60%</td><td>150 s</td><td>2 h</td><td>8 sombras</td></tr>
+</tbody></table></div>
+<h3 id="pesca-viveiro">Viveiro (!viveiro)</h3><p>Uma gaiola na água com um covo próprio: pega 1 peixe pequeno a cada 1 h 30 min (menos com ceva) e guarda até lotar. <code>!viveiro vender</code> paga tudo; <code>!viveiro soltar</code> devolve ao lago com XP x1,5 e cada peixe raro ou melhor deixa 1 ova. Peixe raro guardado 6 h também pode soltar ova (até 3 guardadas).</p><div class="rolar"><table><thead><tr><th>viveiro</th><th>nível</th><th>preço</th><th>vagas</th></tr></thead><tbody>
+<tr><td>Viveiro de Bambu</td><td>10</td><td>7.000 ossos</td><td>4</td></tr>
+<tr><td>Viveiro de Rede</td><td>22</td><td>24.000 ossos</td><td>10</td></tr>
+<tr><td>Viveiro de Pedra</td><td>40</td><td>110.000 ossos</td><td>20</td></tr>
+</tbody></table></div>
+<h3 id="pesca-armadilhas">Armadilhas (!armar)</h3><p>Ficam prontas por tempo real (também com a live desligada) e só quem armou recolhe. Uma de cada tipo por vez. <code>!armar</code> sem nada recolhe as prontas.</p><div class="rolar"><table><thead><tr><th>armadilha</th><th>nível</th><th>preço</th><th>fica pronta em</th><th>traz</th></tr></thead><tbody>
+<tr><td><span style="color:#ff9a3a">Armadilha de Noite</span></td><td>3</td><td>40 ossos</td><td>12 h</td><td>3 peixes da noite (lixo e comum quase não vêm)</td></tr>
+<tr><td><span style="color:#c070ff">Armadilha Funda</span></td><td>10</td><td>150 ossos</td><td>24 h</td><td>1 peixe raro ou melhor (lendário x6)</td></tr>
+</tbody></table></div>
+<h3 id="pesca-peixes">Peixes</h3><p>32 espécies. Ossos = preço no tamanho médio; peixe maior vale mais. "Puxadas" = quantos <code>!m</code> para tirar da água.</p><div class="rolar"><table><thead><tr><th>peixe</th><th>raridade</th><th>tamanho</th><th>ossos</th><th>puxadas</th><th>quando</th></tr></thead><tbody>
+<tr><td>Bota Velha</td><td><span style="color:#8b91a6">lixo</span></td><td>20 a 30 cm</td><td>1</td><td>1</td><td>qualquer hora</td></tr>
+<tr><td>Osso Molhado</td><td><span style="color:#8b91a6">lixo</span></td><td>10 a 25 cm</td><td>3</td><td>1</td><td>qualquer hora</td></tr>
+<tr><td>Lambari</td><td><span style="color:#ffffff">comum</span></td><td>6 a 14 cm</td><td>4</td><td>1</td><td>qualquer hora</td></tr>
+<tr><td>Tilápia</td><td><span style="color:#ffffff">comum</span></td><td>15 a 35 cm</td><td>6</td><td>1</td><td>qualquer hora</td></tr>
+<tr><td>Piaba</td><td><span style="color:#ffffff">comum</span></td><td>4 a 9 cm</td><td>3</td><td>1</td><td>qualquer hora</td></tr>
+<tr><td>Bagrinho</td><td><span style="color:#ffffff">comum</span></td><td>12 a 30 cm</td><td>6</td><td>1</td><td>tarde, noite</td></tr>
+<tr><td>Girino Gordo</td><td><span style="color:#ffffff">comum</span></td><td>3 a 8 cm</td><td>3</td><td>1</td><td>qualquer hora · chuva ajuda</td></tr>
+<tr><td>Tetra Neon</td><td><span style="color:#ffffff">comum</span></td><td>3 a 6 cm</td><td>5</td><td>1</td><td>tarde, noite</td></tr>
+<tr><td>Tucunaré</td><td><span style="color:#6ce06c">incomum</span></td><td>25 a 60 cm</td><td>14</td><td>1</td><td>dia, tarde</td></tr>
+<tr><td>Traíra</td><td><span style="color:#6ce06c">incomum</span></td><td>20 a 50 cm</td><td>14</td><td>1</td><td>noite</td></tr>
+<tr><td>Pacu</td><td><span style="color:#6ce06c">incomum</span></td><td>20 a 45 cm</td><td>12</td><td>1</td><td>qualquer hora</td></tr>
+<tr><td>Carpa Pintada</td><td><span style="color:#6ce06c">incomum</span></td><td>30 a 70 cm</td><td>16</td><td>2</td><td>qualquer hora</td></tr>
+<tr><td>Pitu</td><td><span style="color:#6ce06c">incomum</span></td><td>8 a 20 cm</td><td>12</td><td>1</td><td>qualquer hora · chuva ajuda</td></tr>
+<tr><td>Betta Véu Real</td><td><span style="color:#6ce06c">incomum</span></td><td>5 a 9 cm</td><td>15</td><td>1</td><td>dia, tarde</td></tr>
+<tr><td>Acará-Disco</td><td><span style="color:#6ce06c">incomum</span></td><td>12 a 22 cm</td><td>15</td><td>1</td><td>qualquer hora</td></tr>
+<tr><td>Dourado do Rio</td><td><span style="color:#40b0ff">raro</span></td><td>40 a 90 cm</td><td>35</td><td>2</td><td>dia</td></tr>
+<tr><td>Pintado</td><td><span style="color:#40b0ff">raro</span></td><td>50 a 120 cm</td><td>38</td><td>2</td><td>tarde, noite</td></tr>
+<tr><td>Piranha Banguela</td><td><span style="color:#40b0ff">raro</span></td><td>15 a 30 cm</td><td>30</td><td>2</td><td>qualquer hora</td></tr>
+<tr><td>Poraquê</td><td><span style="color:#40b0ff">raro</span></td><td>60 a 160 cm</td><td>40</td><td>2</td><td>noite · chuva ajuda</td></tr>
+<tr><td>Baiacu Bravo</td><td><span style="color:#40b0ff">raro</span></td><td>10 a 30 cm</td><td>32</td><td>1</td><td>qualquer hora</td></tr>
+<tr><td>Truta Arco-Íris</td><td><span style="color:#40b0ff">raro</span></td><td>30 a 70 cm</td><td>36</td><td>2</td><td>dia · chuva ajuda</td></tr>
+<tr><td>Axolote Sorridente</td><td><span style="color:#40b0ff">raro</span></td><td>15 a 30 cm</td><td>42</td><td>1</td><td>noite · chuva ajuda</td></tr>
+<tr><td>Água-Viva Lilás</td><td><span style="color:#40b0ff">raro</span></td><td>10 a 40 cm</td><td>34</td><td>1</td><td>noite</td></tr>
+<tr><td>Pirarucu</td><td><span style="color:#c070ff">épico</span></td><td>120 a 250 cm</td><td>90</td><td>3</td><td>dia, tarde</td></tr>
+<tr><td>Celacanto</td><td><span style="color:#c070ff">épico</span></td><td>100 a 190 cm</td><td>100</td><td>3</td><td>noite</td></tr>
+<tr><td>Peixe-Lanterna</td><td><span style="color:#c070ff">épico</span></td><td>10 a 30 cm</td><td>85</td><td>2</td><td>noite</td></tr>
+<tr><td>Arraia Jurássica</td><td><span style="color:#c070ff">épico</span></td><td>60 a 140 cm</td><td>95</td><td>2</td><td>qualquer hora · chuva ajuda</td></tr>
+<tr><td>Peixe-Lua Sonolento</td><td><span style="color:#c070ff">épico</span></td><td>90 a 200 cm</td><td>92</td><td>3</td><td>dia</td></tr>
+<tr><td>Dunkleosteus</td><td><span style="color:#ffd23a">lendário</span></td><td>300 a 600 cm</td><td>400</td><td>3</td><td>noite</td></tr>
+<tr><td>Mosassauro Bebê</td><td><span style="color:#ffd23a">lendário</span></td><td>150 a 400 cm</td><td>450</td><td>3</td><td>qualquer hora · chuva ajuda</td></tr>
+<tr><td>Rei Pirarucu</td><td><span style="color:#ffd23a">lendário</span></td><td>280 a 450 cm</td><td>420</td><td>3</td><td>dia</td></tr>
+<tr><td>Tubarão do Lago</td><td><span style="color:#ffd23a">lendário</span></td><td>320 a 720 cm</td><td>220</td><td>3</td><td>chega sozinho de vez em quando: todo mundo morde</td></tr>
+</tbody></table></div><h4>Coisas estranhas do fundo</h4><div class="rolar"><table><thead><tr><th>coisa</th><th>raridade</th><th>ossos</th><th>o que acontece</th></tr></thead><tbody>
+<tr><td>Garrafa com Mensagem</td><td><span style="color:#6ce06c">incomum</span></td><td>8</td><td>a próxima captura de quem pescou é rara ou melhor</td></tr>
+<tr><td>Pato de Borracha</td><td><span style="color:#ffffff">comum</span></td><td>4</td><td>7 patinhos boiando (3 ossos cada)</td></tr>
+<tr><td>Baú Afundado</td><td><span style="color:#40b0ff">raro</span></td><td>30</td><td>40 a 120 ossos extras</td></tr>
+<tr><td>Estrela Caída</td><td><span style="color:#c070ff">épico</span></td><td>60</td><td>peixe morde bem mais rápido para todos por 30 s</td></tr>
+<tr><td>Cartola Mágica</td><td><span style="color:#40b0ff">raro</span></td><td>25</td><td>peixe especial x8 por 30 s</td></tr>
+<tr><td>Dente de Tubarão Antigo</td><td><span style="color:#40b0ff">raro</span></td><td>20</td><td>chama o Tubarão do Lago</td></tr>
+<tr><td>Ovo Misterioso</td><td><span style="color:#40b0ff">raro</span></td><td>15</td><td>XP de pesca x4</td></tr>
+<tr><td>Coroa Perdida</td><td><span style="color:#ffd23a">lendário</span></td><td>300</td><td>-</td></tr>
+<tr><td>Coxinha Molhada</td><td><span style="color:#8b91a6">lixo</span></td><td>2</td><td>-</td></tr>
+<tr><td>Controle de Videogame</td><td><span style="color:#6ce06c">incomum</span></td><td>10</td><td>-</td></tr>
+</tbody></table></div><h4>Peixes especiais</h4><div class="rolar"><table><thead><tr><th>especial</th><th>chance por peixe</th><th>preço</th><th>tamanho</th></tr></thead><tbody>
+<tr><td><span style="color:#ff9040">GIGANTE</span></td><td>3%</td><td>x2</td><td>x2</td></tr>
+<tr><td><span style="color:#ffd23a">DOURADO</span></td><td>2%</td><td>x5</td><td>x1</td></tr>
+<tr><td><span style="color:#ffffff">ALBINO</span></td><td>2%</td><td>x3</td><td>x1</td></tr>
+<tr><td><span style="color:#a8f0ff">BRILHANTE</span></td><td>1%</td><td>x4</td><td>x1</td></tr>
+<tr><td><span style="color:#c8c0ff">FANTASMA</span></td><td>1,2% (só de noite)</td><td>x6</td><td>x1</td></tr>
+<tr><td><span style="color:#c070ff">DE CRISTAL</span></td><td>0,5%</td><td>x8</td><td>x1</td></tr>
+</tbody></table></div><p class="nota">A chance de especial é multiplicada pela vara, pelo boné e por algumas iscas.</p>
+<h3 id="pesca-tubarao">Tubarão do Lago</h3><p>Aparece a cada 5 min a 12 min com pelo menos 2 dinos pescando. Todo mundo corre e morde com <code>!m</code>; quem deu mais dano fica com ele e os ajudantes dividem 150 ossos. Sem vencer em 150 s, ele arrebenta a linha e vai embora.</p><p class="topo"><a href="#indice">voltar ao índice</a></p></section>
+<section id="fazenda"><h2>Fazenda</h2><p><code>!fazenda</code> no HUB leva todo mundo; os outros comandos valem em qualquer lugar.</p><h3 id="fazenda-plantas">Plantas (!planta)</h3><p>Cresce por tempo real, também com a live desligada. <code>!rega</code> pode ser usado a cada 10 min por canteiro e tira 8% do tempo total (até 50%). Não há nível para plantar: toda planta está liberada desde o começo.</p><div class="rolar"><table><thead><tr><th>planta</th><th>tempo</th><th>semente</th><th>ossos</th><th>XP</th><th>pode soltar</th></tr></thead><tbody>
+<tr><td>Samambaia</td><td>15 min</td><td>grátis</td><td>2</td><td>16</td><td>Minhoca 12%</td></tr>
+<tr><td>Cenoura</td><td>30 min</td><td>1 osso</td><td>5</td><td>28</td><td>Rodela de Cenoura 18% · Salada de Cenoura 10%</td></tr>
+<tr><td>Milho</td><td>1 h</td><td>2 ossos</td><td>9</td><td>48</td><td>Massa de Milho 28% · Broa de Milho 25%</td></tr>
+<tr><td>Abóbora</td><td>3 h</td><td>4 ossos</td><td>18</td><td>96</td><td>Doce de Abóbora 50% · Sopa de Abóbora 60%</td></tr>
+<tr><td>Cacto de Cristal</td><td>6 h</td><td>6 ossos</td><td>26</td><td>136</td><td>Polpa de Cacto 70% · Suco de Cacto 80% · essência (GELO/RAIO) 35%</td></tr>
+<tr><td>Flor do Vulcão</td><td>8 h</td><td>8 ossos</td><td>34</td><td>168</td><td>Pétala de Vulcão 80% · Ensopado do Vulcão 90% · essência (FOGO/VENENO) 50%</td></tr>
+<tr><td>Árvore de Âmbar</td><td>12 h</td><td>12 ossos</td><td>52</td><td>240</td><td>Pétala de Vulcão 100% · Ensopado do Vulcão 100% · essência (FOGO/GELO/RAIO/VENENO) 70% · fóssil 6%</td></tr>
+<tr><td>Lírio da Lua</td><td>24 h</td><td>20 ossos</td><td>90</td><td>400</td><td>Pétala de Vulcão 100% · Ensopado do Vulcão 100% · essência (FOGO/GELO/RAIO/VENENO) 100% · fóssil 15%</td></tr>
+</tbody></table></div>
+<h3 id="fazenda-canteiros">Canteiros (!canteiro)</h3><p>Começa com 1 e vai até 6. Do 4º em diante a terra é fértil (XP e ossos a mais) e planta de 3 h ou mais pode desenterrar fóssil.</p><div class="rolar"><table><thead><tr><th>canteiro</th><th>nível de fazenda</th><th>preço</th><th>terra fértil</th><th>chance de fóssil</th></tr></thead><tbody>
+<tr><td>2º</td><td>2</td><td>300 ossos</td><td>-</td><td>-</td></tr>
+<tr><td>3º</td><td>5</td><td>800 ossos</td><td>-</td><td>-</td></tr>
+<tr><td>4º</td><td>9</td><td>2.500 ossos</td><td>+25%</td><td>2%</td></tr>
+<tr><td>5º</td><td>14</td><td>6.000 ossos</td><td>+50%</td><td>5%</td></tr>
+<tr><td>6º</td><td>20</td><td>14.000 ossos</td><td>+100%</td><td>10%</td></tr>
+</tbody></table></div>
+<h3 id="fazenda-ferramentas">Enxadas, regadores e chapéus</h3><h4><code>!enxada</code></h4><div class="rolar"><table><thead><tr><th>ferramenta</th><th>nível</th><th>preço</th><th>efeito</th></tr></thead><tbody>
+<tr><td>Enxada de Madeira</td><td>1</td><td>grátis</td><td>-</td></tr>
+<tr><td>Enxada de Pedra</td><td>4</td><td>400 ossos</td><td>+10% de XP na colheita</td></tr>
+<tr><td>Enxada de Ferro</td><td>8</td><td>1.500 ossos</td><td>+20% de XP na colheita</td></tr>
+<tr><td>Enxada de Osso de Rex</td><td>14</td><td>5.000 ossos</td><td>+35% de XP na colheita</td></tr>
+<tr><td>Enxada do Vulcão</td><td>22</td><td>10.000 ossos</td><td>+50% de XP na colheita</td></tr>
+</tbody></table></div><h4><code>!regador</code></h4><div class="rolar"><table><thead><tr><th>ferramenta</th><th>nível</th><th>preço</th><th>efeito</th></tr></thead><tbody>
+<tr><td>Regador de Lata</td><td>1</td><td>grátis</td><td>-</td></tr>
+<tr><td>Regador de Cobre</td><td>4</td><td>300 ossos</td><td>cada rega tira +1% do tempo</td></tr>
+<tr><td>Regador de Concha</td><td>8</td><td>1.200 ossos</td><td>cada rega tira +2% do tempo</td></tr>
+<tr><td>Regador de Cristal</td><td>14</td><td>4.000 ossos</td><td>cada rega tira +3% do tempo</td></tr>
+<tr><td>Regador de Nuvem</td><td>22</td><td>8.000 ossos</td><td>cada rega tira +5% do tempo</td></tr>
+</tbody></table></div><h4><code>!chapeu</code></h4><div class="rolar"><table><thead><tr><th>ferramenta</th><th>nível</th><th>preço</th><th>efeito</th></tr></thead><tbody>
+<tr><td>Chapéu de Palha</td><td>1</td><td>grátis</td><td>-</td></tr>
+<tr><td>Chapéu de Girassol</td><td>4</td><td>500 ossos</td><td>4% de colheita em dobro</td></tr>
+<tr><td>Chapéu de Abóbora</td><td>8</td><td>2.000 ossos</td><td>8% de colheita em dobro</td></tr>
+<tr><td>Coroa de Folhas</td><td>14</td><td>6.000 ossos</td><td>12% de colheita em dobro</td></tr>
+<tr><td>Chapéu da Colheita Dourada</td><td>22</td><td>12.000 ossos</td><td>18% de colheita em dobro</td></tr>
+</tbody></table></div>
+<h3 id="fazenda-idle">Aspersor e silo</h3><h4>Aspersor (!aspersor): rega sozinho</h4><div class="rolar"><table><thead><tr><th>aspersor</th><th>nível</th><th>preço</th><th>a cada 10 min tira</th><th>até</th></tr></thead><tbody>
+<tr><td>Aspersor de Bambu</td><td>2</td><td>1.500 ossos</td><td>3%</td><td>20%</td></tr>
+<tr><td>Aspersor de Cobre</td><td>6</td><td>8.000 ossos</td><td>5%</td><td>35%</td></tr>
+<tr><td>Aspersor de Cristal</td><td>12</td><td>28.000 ossos</td><td>8%</td><td>50%</td></tr>
+</tbody></table></div><h4>Silo (!silo): colhe e replanta sozinho</h4><div class="rolar"><table><thead><tr><th>silo</th><th>nível</th><th>preço</th><th>guarda até</th></tr></thead><tbody>
+<tr><td>Silo de Madeira</td><td>3</td><td>2.000 ossos</td><td>3 colheitas</td></tr>
+<tr><td>Silo de Pedra</td><td>7</td><td>11.000 ossos</td><td>6 colheitas</td></tr>
+<tr><td>Silo de Ferro</td><td>12</td><td>38.000 ossos</td><td>10 colheitas</td></tr>
+</tbody></table></div><p class="nota">O prêmio do silo sai no <code>!colhe</code>. <code>!silo desliga</code> liga e desliga.</p>
+<h3 id="fazenda-adubo">Adubo (!aduba) e marmitas (!marmita)</h3><div class="rolar"><table><thead><tr><th>adubo</th><th>efeito</th><th>tira do tempo</th><th>colheita em dobro</th></tr></thead><tbody>
+<tr><td>Adubo</td><td>planta 15% mais rápida</td><td>15%</td><td>-</td></tr>
+<tr><td>Farinha de Osso</td><td>planta 25% mais rápida e 10% de sair em dobro</td><td>25%</td><td>+10%</td></tr>
+</tbody></table></div><p>Adubo vem do chefão da aventura (50%), da elite (15%), do pódio dos minijogos e de 3 lixos pescados; a farinha vem da escavação.</p><h4>Marmitas (comem na aventura)</h4><div class="rolar"><table><thead><tr><th>marmita</th><th>efeito</th></tr></thead><tbody>
+<tr><td>Salada de Cenoura</td><td>corre 15% mais por 4 salas</td></tr>
+<tr><td>Broa de Milho</td><td>dano +8% por 4 salas</td></tr>
+<tr><td>Sopa de Abóbora</td><td>cura 40% na hora e leva 5% menos por 4 salas</td></tr>
+<tr><td>Suco de Cacto</td><td>leva 12% menos por 5 salas</td></tr>
+<tr><td>Ensopado do Vulcão</td><td>dano +12% e leva 8% menos por 6 salas</td></tr>
+</tbody></table></div><p class="nota">Cada dino leva até 3 marmitas por aventura.</p>
+<h3 id="fazenda-niveis">Níveis da fazenda</h3><p>O XP de cada colheita vai para o dino e para o nível de fazenda.</p><div class="rolar"><table><thead><tr><th>nível</th><th>XP para subir</th><th>XP total</th><th>libera ao subir</th></tr></thead><tbody>
+<tr><td>1 → 2</td><td>30</td><td>30</td><td>2º canteiro · Aspersor de Bambu (!aspersor)</td></tr>
+<tr><td>2 → 3</td><td>90</td><td>120</td><td>Silo de Madeira (!silo)</td></tr>
+<tr><td>3 → 4</td><td>180</td><td>300</td><td>Enxada de Pedra (!enxada) · Regador de Cobre (!regador) · Chapéu de Girassol (!chapeu)</td></tr>
+<tr><td>4 → 5</td><td>300</td><td>600</td><td>3º canteiro</td></tr>
+<tr><td>5 → 6</td><td>450</td><td>1.050</td><td>Aspersor de Cobre (!aspersor)</td></tr>
+<tr><td>6 → 7</td><td>630</td><td>1.680</td><td>Silo de Pedra (!silo)</td></tr>
+<tr><td>7 → 8</td><td>840</td><td>2.520</td><td>Enxada de Ferro (!enxada) · Regador de Concha (!regador) · Chapéu de Abóbora (!chapeu)</td></tr>
+<tr><td>8 → 9</td><td>1.080</td><td>3.600</td><td>4º canteiro</td></tr>
+<tr><td>9 → 10</td><td>1.350</td><td>4.950</td><td></td></tr>
+<tr><td>10 → 11</td><td>1.650</td><td>6.600</td><td></td></tr>
+<tr><td>11 → 12</td><td>1.980</td><td>8.580</td><td>Aspersor de Cristal (!aspersor) · Silo de Ferro (!silo)</td></tr>
+<tr><td>12 → 13</td><td>2.340</td><td>10.920</td><td></td></tr>
+<tr><td>13 → 14</td><td>2.730</td><td>13.650</td><td>5º canteiro · Enxada de Osso de Rex (!enxada) · Regador de Cristal (!regador) · Coroa de Folhas (!chapeu)</td></tr>
+<tr><td>14 → 15</td><td>3.150</td><td>16.800</td><td></td></tr>
+<tr><td>15 → 16</td><td>3.600</td><td>20.400</td><td></td></tr>
+<tr><td>16 → 17</td><td>4.080</td><td>24.480</td><td></td></tr>
+<tr><td>17 → 18</td><td>4.590</td><td>29.070</td><td></td></tr>
+<tr><td>18 → 19</td><td>5.130</td><td>34.200</td><td></td></tr>
+<tr><td>19 → 20</td><td>5.700</td><td>39.900</td><td>6º canteiro</td></tr>
+<tr><td>20 → 21</td><td>6.300</td><td>46.200</td><td></td></tr>
+<tr><td>21 → 22</td><td>6.930</td><td>53.130</td><td>Enxada do Vulcão (!enxada) · Regador de Nuvem (!regador) · Chapéu da Colheita Dourada (!chapeu)</td></tr>
+<tr><td>22 → 23</td><td>7.590</td><td>60.720</td><td></td></tr>
+<tr><td>23 → 24</td><td>8.280</td><td>69.000</td><td></td></tr>
+<tr><td>24 → 25</td><td>9.000</td><td>78.000</td><td></td></tr>
+<tr><td>25 → 26</td><td>9.750</td><td>87.750</td><td></td></tr>
+<tr><td>26 → 27</td><td>10.530</td><td>98.280</td><td></td></tr>
+<tr><td>27 → 28</td><td>11.340</td><td>109.620</td><td></td></tr>
+</tbody></table></div><p class="topo"><a href="#indice">voltar ao índice</a></p></section>
+<section id="itens"><h2>Itens</h2><h3 id="itens-raridades">Raridades</h3><div class="rolar"><table><thead><tr><th>raridade</th><th>chance quando cai item</th><th>preço na loja</th><th>fusão (3 viram 1 acima)</th></tr></thead><tbody>
+<tr><td><span style="color:#e8e8e8">comum</span></td><td>70%</td><td>300 ossos</td><td>3 + 500 ossos</td></tr>
+<tr><td><span style="color:#4aa8ff">raro</span></td><td>23%</td><td>900 ossos</td><td>3 + 2.000 ossos</td></tr>
+<tr><td><span style="color:#b46cff">épico</span></td><td>6%</td><td>2.500 ossos</td><td>3 + 8.000 ossos</td></tr>
+<tr><td><span style="color:#ffd23a">lendário</span></td><td>1%</td><td>só nas vagas de nível</td><td>-</td></tr>
+</tbody></table></div><p>Lugares do corpo: chapéu, óculos, arma, armadura. A mochila guarda 12 itens; com ela cheia, o item novo vira metade do preço em ossos. Vender devolve metade do preço da loja (lendário: 3.000). <code>!dar N nome</code> presenteia (um a cada 10 s).</p>
+<h3 id="itens-loja">Loja (!loja)</h3><p>3 ofertas que mudam a cada 30 min (iguais para todo mundo), mais 1 da sua classe. <code>!comprar N</code> vale a lista que você viu por 15 min.</p><div class="rolar"><table><thead><tr><th>vaga extra</th><th>nível do dino</th><th>preço</th><th>item</th></tr></thead><tbody>
+<tr><td>VAGA LV100</td><td>100</td><td>20.000 ossos</td><td>um lendário</td></tr>
+<tr><td>VAGA LV200</td><td>200</td><td>45.000 ossos</td><td>um lendário da sua classe</td></tr>
+</tbody></table></div>
+<h3 id="itens-catalogo">Catálogo</h3><p>Bônus do item base. Lendário mostra o bônus no nível 1: ele cresce com o nível do dono (x1,5 no nível 100). Itens de classe estão na seção Classes.</p><div class="rolar"><table><thead><tr><th>item</th><th>lugar</th><th>raridade</th><th>bônus</th></tr></thead><tbody>
+<tr><td>Boné</td><td>chapéu</td><td><span style="color:#e8e8e8">comum</span></td><td>AGI +2</td></tr>
+<tr><td>Chapéu de Festa</td><td>chapéu</td><td><span style="color:#e8e8e8">comum</span></td><td>DES +2</td></tr>
+<tr><td>Chapéu de Cowboy</td><td>chapéu</td><td><span style="color:#4aa8ff">raro</span></td><td>DES +2, AGI +2</td></tr>
+<tr><td>Chapéu de Pirata</td><td>chapéu</td><td><span style="color:#4aa8ff">raro</span></td><td>FOR +4</td></tr>
+<tr><td>Cartola</td><td>chapéu</td><td><span style="color:#4aa8ff">raro</span></td><td>INT +4</td></tr>
+<tr><td>Capacete Viking</td><td>chapéu</td><td><span style="color:#b46cff">épico</span></td><td>FOR +4, DEF +2</td></tr>
+<tr><td>Coroa</td><td>chapéu</td><td><span style="color:#ffd23a">lendário</span></td><td>INT +8, VID +5, DEF +3</td></tr>
+<tr><td>Auréola</td><td>chapéu</td><td><span style="color:#ffd23a">lendário</span></td><td>VID +12, DEF +3, INT +3</td></tr>
+<tr><td>Chapéu de Cogumelo</td><td>chapéu</td><td><span style="color:#e8e8e8">comum</span></td><td>VID +2</td></tr>
+<tr><td>Turbante do Deserto</td><td>chapéu</td><td><span style="color:#4aa8ff">raro</span></td><td>VID +2, DES +2</td></tr>
+<tr><td>Nuvenzinha</td><td>chapéu</td><td><span style="color:#b46cff">épico</span></td><td>INT +4, AGI +2</td></tr>
+<tr><td>Óculos Escuros</td><td>óculos</td><td><span style="color:#e8e8e8">comum</span></td><td>DES +2</td></tr>
+<tr><td>Óculos Neon</td><td>óculos</td><td><span style="color:#e8e8e8">comum</span></td><td>AGI +2</td></tr>
+<tr><td>Tapa-olho</td><td>óculos</td><td><span style="color:#4aa8ff">raro</span></td><td>FOR +2, DES +2</td></tr>
+<tr><td>Óculos 3D</td><td>óculos</td><td><span style="color:#4aa8ff">raro</span></td><td>INT +4</td></tr>
+<tr><td>Monóculo</td><td>óculos</td><td><span style="color:#b46cff">épico</span></td><td>INT +6</td></tr>
+<tr><td>Clava de Osso</td><td>arma</td><td><span style="color:#e8e8e8">comum</span></td><td>FOR +2</td></tr>
+<tr><td>Espada</td><td>arma</td><td><span style="color:#4aa8ff">raro</span></td><td>FOR +4</td></tr>
+<tr><td>Machado</td><td>arma</td><td><span style="color:#4aa8ff">raro</span></td><td>FOR +2, DEF +2</td></tr>
+<tr><td>Tridente</td><td>arma</td><td><span style="color:#b46cff">épico</span></td><td>FOR +4, DES +2</td></tr>
+<tr><td>Varinha Mágica</td><td>arma</td><td><span style="color:#b46cff">épico</span></td><td>INT +6</td></tr>
+<tr><td>Lâmina de Fogo</td><td>arma</td><td><span style="color:#ffd23a">lendário</span></td><td>FOR +12, DES +3, AGI +3</td></tr>
+<tr><td>Guarda-Chuva</td><td>arma</td><td><span style="color:#e8e8e8">comum</span></td><td>DEF +2</td></tr>
+<tr><td>Osso Gigante</td><td>arma</td><td><span style="color:#4aa8ff">raro</span></td><td>FOR +3, DEF +1</td></tr>
+<tr><td>Ferrão de Escorpião</td><td>arma</td><td><span style="color:#b46cff">épico</span></td><td>FOR +4, DES +2</td></tr>
+<tr><td>Colete de Couro</td><td>armadura</td><td><span style="color:#e8e8e8">comum</span></td><td>DEF +2</td></tr>
+<tr><td>Capa de Herói</td><td>armadura</td><td><span style="color:#4aa8ff">raro</span></td><td>AGI +2, VID +2</td></tr>
+<tr><td>Armadura de Ferro</td><td>armadura</td><td><span style="color:#4aa8ff">raro</span></td><td>DEF +4</td></tr>
+<tr><td>Casco de Tartaruga</td><td>armadura</td><td><span style="color:#b46cff">épico</span></td><td>DEF +6</td></tr>
+<tr><td>Armadura de Ouro</td><td>armadura</td><td><span style="color:#ffd23a">lendário</span></td><td>DEF +8, VID +5, FOR +3</td></tr>
+<tr><td>Colete de Espinhos</td><td>armadura</td><td><span style="color:#4aa8ff">raro</span></td><td>DEF +2, FOR +2</td></tr>
+<tr><td>Manto das Nuvens</td><td>armadura</td><td><span style="color:#ffd23a">lendário</span></td><td>AGI +8, VID +5, DEF +3</td></tr>
+</tbody></table></div>
+<h3 id="itens-variacoes">Variações (material, tamanho e efeito)</h3><h4>Material</h4><div class="rolar"><table><thead><tr><th>material</th><th>bônus</th><th>sobe a raridade</th></tr></thead><tbody>
+<tr><td>Madeira</td><td>x0,9</td><td>-</td></tr>
+<tr><td>Osso</td><td>x1</td><td>-</td></tr>
+<tr><td>Ferro</td><td>x1,05</td><td>-</td></tr>
+<tr><td>Ouro</td><td>x1,15</td><td>+1</td></tr>
+<tr><td>Cristal</td><td>x1,2</td><td>+1</td></tr>
+<tr><td>Obsidiana</td><td>x1,35</td><td>+2</td></tr>
+</tbody></table></div><h4>Tamanho</h4><div class="rolar"><table><thead><tr><th>tamanho</th><th>bônus</th></tr></thead><tbody>
+<tr><td>Mini</td><td>x0,85</td></tr>
+<tr><td>normal</td><td>x1</td></tr>
+<tr><td>Grande</td><td>x1,2</td></tr>
+</tbody></table></div><h4>Efeito (sobe a raridade 1 degrau)</h4><div class="rolar"><table><thead><tr><th>efeito</th><th>chance no golpe</th><th>o que faz</th></tr></thead><tbody>
+<tr><td><span style="color:#ff7a1a">Flamejante</span></td><td>30%</td><td>queima o bicho no golpe</td></tr>
+<tr><td><span style="color:#7fd8ff">Congelante</span></td><td>30%</td><td>deixa o bicho lento</td></tr>
+<tr><td><span style="color:#ffe14f">Faiscante</span></td><td>30%</td><td>choque: +2 de dano</td></tr>
+<tr><td><span style="color:#7fe05a">Pestilente</span></td><td>30%</td><td>envenena o bicho</td></tr>
+</tbody></table></div>
+<h3 id="itens-forja">Forja (!forjar)</h3><p>Cada nível soma +1 no status principal do item, até +10. Ganhar um item que já tem sobe +1 de graça até +5. Do +3 em diante o item solta faísca.</p><div class="rolar"><table><thead><tr><th>nível</th><th>ossos</th><th>fósseis</th></tr></thead><tbody>
+<tr><td>+1</td><td>250</td><td>-</td></tr>
+<tr><td>+2</td><td>500</td><td>-</td></tr>
+<tr><td>+3</td><td>1.000</td><td>-</td></tr>
+<tr><td>+4</td><td>2.000</td><td>1</td></tr>
+<tr><td>+5</td><td>4.000</td><td>2</td></tr>
+<tr><td>+6</td><td>8.000</td><td>1</td></tr>
+<tr><td>+7</td><td>12.000</td><td>1</td></tr>
+<tr><td>+8</td><td>18.000</td><td>1</td></tr>
+<tr><td>+9</td><td>26.000</td><td>1</td></tr>
+<tr><td>+10</td><td>36.000</td><td>1</td></tr>
+</tbody></table></div>
+<h3 id="itens-essencias">Essências (!essencia)</h3><p>Põem um elemento num item. Arma com elemento dá +20% de dano em cima do golpe (x1,5 se o bicho é fraco, x0,7 se resiste). Cada peça vestida do mesmo elemento do ataque do bicho faz levar 8% menos.</p><div class="rolar"><table><thead><tr><th>elemento</th><th>vem de</th></tr></thead><tbody>
+<tr><td><span style="color:#ff7a1a">FOGO</span></td><td>Flor do Vulcão (50%), Árvore de Âmbar (70%), Lírio da Lua (100%)</td></tr>
+<tr><td><span style="color:#7fd8ff">GELO</span></td><td>Cacto de Cristal (35%), Árvore de Âmbar (70%), Lírio da Lua (100%)</td></tr>
+<tr><td><span style="color:#ffe14f">RAIO</span></td><td>Cacto de Cristal (35%), Árvore de Âmbar (70%), Lírio da Lua (100%)</td></tr>
+<tr><td><span style="color:#7fe05a">VENENO</span></td><td>Flor do Vulcão (50%), Árvore de Âmbar (70%), Lírio da Lua (100%)</td></tr>
+</tbody></table></div><div class="rolar"><table><thead><tr><th>raridade do item</th><th>essências</th></tr></thead><tbody>
+<tr><td><span style="color:#e8e8e8">comum</span></td><td>1</td></tr>
+<tr><td><span style="color:#4aa8ff">raro</span></td><td>1</td></tr>
+<tr><td><span style="color:#b46cff">épico</span></td><td>2</td></tr>
+<tr><td><span style="color:#ffd23a">lendário</span></td><td>3</td></tr>
+</tbody></table></div>
+<h3 id="itens-lendarios">Efeitos lendários</h3><p>Todo lendário tem pelo menos 3 status (soma mínima 16), cresce 0,5% por nível do dono (até o nível 300) e tem um efeito único.</p><div class="rolar"><table><thead><tr><th>efeito</th><th>o que faz</th><th>quem tem</th></tr></thead><tbody>
+<tr><td><span style="color:#ff7a1a">INFERNO</span></td><td>25% de chance por golpe de pôr fogo no bicho: +3 de dano na hora e ele queima por 4 s</td><td>Lâmina de Fogo · variação lendária Flamejante · outro lendário de arma</td></tr>
+<tr><td><span style="color:#7fd8ff">GEADA</span></td><td>25% de chance por golpe de congelar o bicho: ele anda a 40% da velocidade por 3 s</td><td>variação lendária Congelante</td></tr>
+<tr><td><span style="color:#ffe14f">CORRENTE</span></td><td>25% de chance por golpe: um raio pula em até 2 bichos perto (70 px) com 50% do dano (o raio não derruba)</td><td>variação lendária Faiscante</td></tr>
+<tr><td><span style="color:#7fe05a">PESTE</span></td><td>30% de chance por golpe de envenenar o bicho por 6 s</td><td>variação lendária Pestilente</td></tr>
+<tr><td><span style="color:#ed9ba6">VAMPIRO</span></td><td>cada golpe que acerta cura você em 12% do dano que deu</td><td>variação lendária de Obsidiana</td></tr>
+<tr><td><span style="color:#4ad8d0">MARÉ</span></td><td>no começo de cada sala ganha um escudo de 20% da vida máxima, que dura 25 s</td><td>Coroa de Coral</td></tr>
+<tr><td><span style="color:#fff6b0">LUZ</span></td><td>fora do nocaute, recupera 1% da vida máxima a cada 2 s</td><td>Auréola</td></tr>
+<tr><td><span style="color:#ffd23a">ESPINHOS</span></td><td>cada golpe que você leva devolve 40% do dano ao bicho (os espinhos não derrubam)</td><td>Armadura de Ouro · outro lendário de armadura</td></tr>
+<tr><td><span style="color:#f4e8c8">ECO DE OSSOS</span></td><td>30% de chance, a cada bicho que você derruba, de cair +2 ossos no chão</td><td>variação lendária de Ouro</td></tr>
+<tr><td><span style="color:#ffd23a">AURA REAL</span></td><td>você e todo dino a até 70 px de você batem 10% mais forte (duas auras não somam)</td><td>Coroa · outro lendário de chapéu</td></tr>
+<tr><td><span style="color:#8ae8ff">PRISMA</span></td><td>15% de chance por golpe de crítico: o golpe dá 1,8x o dano</td><td>variação lendária de Cristal · outro lendário de óculos</td></tr>
+<tr><td><span style="color:#d8f0ff">VENTANIA</span></td><td>15% de chance de desviar do golpe de um bicho e não levar nada</td><td>Manto das Nuvens</td></tr>
+<tr><td><span style="color:#b48aff">ARCANO</span></td><td>as habilidades da classe (magias, golpes especiais) dão 20% a mais de dano</td><td>Manto Abissal · variação lendária de item de mago</td></tr>
+<tr><td><span style="color:#ff6a5a">BASTIÃO</span></td><td>você leva 15% menos dano de qualquer golpe</td><td>Couraça do Golem · variação lendária de item de guerreiro</td></tr>
+<tr><td><span style="color:#c3aee0">SOMBRA</span></td><td>20% de chance por golpe de bater duas vezes (o dano dobra)</td><td>Capa de Penas · variação lendária de item de ladino</td></tr>
+<tr><td><span style="color:#ffb43a">BANQUETE</span></td><td>a comida que você cozinha como chef cura 30% a mais</td><td>Avental Estelar · variação lendária de item de chef</td></tr>
+<tr><td><span style="color:#e8c84a">ALICERCE</span></td><td>as obras que você constrói como construtor duram 50% a mais</td><td>Armadura de Presas · variação lendária de item de construtor</td></tr>
+<tr><td><span style="color:#ff7ac8">BIS</span></td><td>a canção que você toca como bardo dura 40% a mais</td><td>Manto da Sereia · variação lendária de item de bardo</td></tr>
+</tbody></table></div>
+<h3 id="itens-fundo">Itens do fundo e conjuntos</h3><p>Só caem dos chefões da aventura do nível 10 em diante (12% para quem mais bateu, 3% para os outros). Não aparecem na loja, na fusão nem nos baús.</p><div class="rolar"><table><thead><tr><th>item</th><th>classe</th><th>lugar</th><th>raridade</th><th>bônus</th></tr></thead><tbody>
+<tr><td>Cetro Abissal</td><td>MAGO</td><td>arma</td><td><span style="color:#b46cff">épico</span></td><td>INT +7, DES +2</td></tr>
+<tr><td>Manto Abissal</td><td>MAGO</td><td>armadura</td><td><span style="color:#ffd23a">lendário</span></td><td>INT +8, VID +7, DEF +3</td></tr>
+<tr><td>Machado do Golem</td><td>GUERREIRO</td><td>arma</td><td><span style="color:#b46cff">épico</span></td><td>FOR +7, DEF +2</td></tr>
+<tr><td>Couraça do Golem</td><td>GUERREIRO</td><td>armadura</td><td><span style="color:#ffd23a">lendário</span></td><td>DEF +9, FOR +5, VID +3</td></tr>
+<tr><td>Garra de Rapina</td><td>LADINO</td><td>arma</td><td><span style="color:#b46cff">épico</span></td><td>DES +5, FOR +4</td></tr>
+<tr><td>Capa de Penas</td><td>LADINO</td><td>armadura</td><td><span style="color:#ffd23a">lendário</span></td><td>DES +8, AGI +7, DEF +3</td></tr>
+<tr><td>Panela de Meteoro</td><td>CHEF</td><td>arma</td><td><span style="color:#b46cff">épico</span></td><td>INT +6, VID +3</td></tr>
+<tr><td>Avental Estelar</td><td>CHEF</td><td>armadura</td><td><span style="color:#ffd23a">lendário</span></td><td>INT +8, VID +7, DEF +3</td></tr>
+<tr><td>Marreta do Mamute</td><td>CONSTRUTOR</td><td>arma</td><td><span style="color:#b46cff">épico</span></td><td>DEF +6, FOR +3</td></tr>
+<tr><td>Armadura de Presas</td><td>CONSTRUTOR</td><td>armadura</td><td><span style="color:#ffd23a">lendário</span></td><td>DEF +10, FOR +4, VID +3</td></tr>
+<tr><td>Lira do Abismo</td><td>BARDO</td><td>arma</td><td><span style="color:#b46cff">épico</span></td><td>DES +6, AGI +3</td></tr>
+<tr><td>Manto da Sereia</td><td>BARDO</td><td>armadura</td><td><span style="color:#ffd23a">lendário</span></td><td>DES +8, VID +7, DEF +3</td></tr>
+<tr><td>Coroa de Coral</td><td>todas</td><td>chapéu</td><td><span style="color:#ffd23a">lendário</span></td><td>VID +8, INT +7, DEF +3</td></tr>
+<tr><td>Olho do Meteoro</td><td>todas</td><td>óculos</td><td><span style="color:#b46cff">épico</span></td><td>INT +4, DES +4</td></tr>
+</tbody></table></div><h4>Conjuntos (as duas peças juntas)</h4><div class="rolar"><table><thead><tr><th>conjunto</th><th>classe</th><th>peças</th><th>efeito</th></tr></thead><tbody>
+<tr><td>ABISSAL</td><td>MAGO</td><td>Cetro Abissal + Manto Abissal</td><td>dano +12%</td></tr>
+<tr><td>GOLEM</td><td>GUERREIRO</td><td>Machado do Golem + Couraça do Golem</td><td>leva 14% menos</td></tr>
+<tr><td>RAPINA</td><td>LADINO</td><td>Garra de Rapina + Capa de Penas</td><td>dano +10% e leva 5% menos</td></tr>
+<tr><td>ESTELAR</td><td>CHEF</td><td>Panela de Meteoro + Avental Estelar</td><td>cura +25% e dano +4%</td></tr>
+<tr><td>MAMUTE</td><td>CONSTRUTOR</td><td>Marreta do Mamute + Armadura de Presas</td><td>dano +6% e leva 8% menos</td></tr>
+<tr><td>SEREIA</td><td>BARDO</td><td>Lira do Abismo + Manto da Sereia</td><td>canção dura +30% e leva 5% menos</td></tr>
+</tbody></table></div><p class="topo"><a href="#indice">voltar ao índice</a></p></section>
+<section id="colecao"><h2>Coleção</h2><p><code>!colecao</code> mostra o que você já tem. São 67 no total, em 4 categorias.</p><h3 id="colecao-peixes">PEIXES (32)</h3><p>Bota Velha · Osso Molhado · Lambari · Tilápia · Piaba · Bagrinho · Girino Gordo · Tetra Neon · Tucunaré · Traíra · Pacu · Carpa Pintada · Pitu · Betta Véu Real · Acará-Disco · Dourado do Rio · Pintado · Piranha Banguela · Poraquê · Baiacu Bravo · Truta Arco-Íris · Axolote Sorridente · Água-Viva Lilás · Pirarucu · Celacanto · Peixe-Lanterna · Arraia Jurássica · Peixe-Lua Sonolento · Dunkleosteus · Mosassauro Bebê · Rei Pirarucu · Tubarão do Lago</p>
+<h3 id="colecao-colheitas">COLHEITAS (8)</h3><p>Samambaia · Cenoura · Milho · Abóbora · Cacto de Cristal · Flor do Vulcão · Árvore de Âmbar · Lírio da Lua</p>
+<h3 id="colecao-chefes">CHEFÕES (9)</h3><p>CARANGUEJO-REI · BESOURO-TANQUE · SERPENTE ANCESTRAL · SAPO-REI · POLVO ABISSAL · GOLEM DE PEDRA · MAMUTE ANCESTRAL · A COISA DO METEORO · RAINHA DOS CÉUS</p>
+<h3 id="colecao-lendarios">LENDÁRIOS (18)</h3><p>INFERNO · GEADA · CORRENTE · PESTE · VAMPIRO · MARÉ · LUZ · ESPINHOS · ECO DE OSSOS · AURA REAL · PRISMA · VENTANIA · ARCANO · BASTIÃO · SOMBRA · BANQUETE · ALICERCE · BIS</p>
+<h3 id="colecao-titulos">Títulos da coleção</h3><div class="rolar"><table><thead><tr><th>como ganhar</th><th>título</th></tr></thead><tbody>
+<tr><td>25% da coleção</td><td>CURIOSO</td></tr>
+<tr><td>50% da coleção</td><td>ACUMULADOR</td></tr>
+<tr><td>75% da coleção</td><td>CURADOR DO MUSEU</td></tr>
+<tr><td>100% da coleção</td><td>LENDA DO MUSEU</td></tr>
+<tr><td>completar PEIXES</td><td>MESTRE PESCADOR</td></tr>
+<tr><td>completar COLHEITAS</td><td>DEDO VERDE</td></tr>
+<tr><td>completar CHEFÕES</td><td>TERROR DOS CHEFÕES</td></tr>
+<tr><td>completar LENDÁRIOS</td><td>DONO DAS LENDAS</td></tr>
+</tbody></table></div><p class="nota">Escolha o título que aparece no dino com <code>!titulo N</code>.</p><p class="topo"><a href="#indice">voltar ao índice</a></p></section>
+<section id="lives"><h2>Lives e presente do dia</h2><p>Cada live em que você aparece conta 1 (live nova só depois de 4 h sem ninguém na tela). Faltar não tira nada.</p><h3 id="lives-marcos">Marcos de lives</h3><div class="rolar"><table><thead><tr><th>lives</th><th>ganha</th></tr></thead><tbody>
+<tr><td>3</td><td>500 ossos</td></tr>
+<tr><td>5</td><td>750 ossos</td></tr>
+<tr><td>10</td><td>1.500 ossos</td></tr>
+<tr><td>15</td><td>2.000 ossos</td></tr>
+<tr><td>20</td><td>3.000 ossos</td></tr>
+<tr><td>30</td><td>4.000 ossos</td></tr>
+<tr><td>50</td><td>6.000 ossos</td></tr>
+<tr><td>75</td><td>8.000 ossos</td></tr>
+<tr><td>100</td><td>10.000 ossos</td></tr>
+</tbody></table></div><p class="nota">Cada marco paga uma vez só.</p>
+<h3 id="lives-presente">Presente do dia</h3><p>Na primeira aparição de cada live: 10 ossos + 5 por live jogada, até 60. Com a obra Celeiro pronta, +50%.</p><div class="rolar"><table><thead><tr><th>lives jogadas</th><th>presente</th></tr></thead><tbody>
+<tr><td>1</td><td>10 ossos</td></tr>
+<tr><td>2</td><td>15 ossos</td></tr>
+<tr><td>3</td><td>20 ossos</td></tr>
+<tr><td>4</td><td>25 ossos</td></tr>
+<tr><td>5</td><td>30 ossos</td></tr>
+<tr><td>6</td><td>35 ossos</td></tr>
+<tr><td>7</td><td>40 ossos</td></tr>
+<tr><td>8</td><td>45 ossos</td></tr>
+<tr><td>9</td><td>50 ossos</td></tr>
+<tr><td>10</td><td>55 ossos</td></tr>
+<tr><td>11</td><td>60 ossos</td></tr>
+</tbody></table></div><p class="topo"><a href="#indice">voltar ao índice</a></p></section>
+<section id="vila"><h2>Vila do bando</h2><p>Todo mundo doa ossos e sobras com <code>!vila</code> (mínimo 10 ossos). Uma obra por vez, nesta ordem; cada obra pronta dá um bônus permanente para a galera inteira, tenha doado ou não, e 2 adubos para quem está na tela.</p><h3 id="vila-obras">Obras</h3><div class="rolar"><table><thead><tr><th>ordem</th><th>obra</th><th>custo</th><th>custo somado</th><th>bônus</th></tr></thead><tbody>
+<tr><td>1</td><td>Poço</td><td>5.000 ossos</td><td>5.000 ossos</td><td>cada rega adianta 1% a mais</td></tr>
+<tr><td>2</td><td>Celeiro</td><td>10.000 ossos</td><td>15.000 ossos</td><td>presente do dia +50%</td></tr>
+<tr><td>3</td><td>Casa de Pesca</td><td>20.000 ossos</td><td>35.000 ossos</td><td>o peixe morde 5% antes</td></tr>
+<tr><td>4</td><td>Forno</td><td>40.000 ossos</td><td>75.000 ossos</td><td>marmita dura 1 sala a mais</td></tr>
+<tr><td>5</td><td>Moinho</td><td>75.000 ossos</td><td>150.000 ossos</td><td>colheita +25% de ossos</td></tr>
+<tr><td>6</td><td>Ferraria</td><td>100.000 ossos</td><td>250.000 ossos</td><td>a forja devolve 10% dos ossos</td></tr>
+<tr><td>7</td><td>Torre do Sino</td><td>150.000 ossos</td><td>400.000 ossos</td><td>+5% de XP em tudo</td></tr>
+<tr><td>8</td><td>Estátua do Rex</td><td>200.000 ossos</td><td>600.000 ossos</td><td>pódio dos minijogos paga o dobro de ossos</td></tr>
+</tbody></table></div><p class="topo"><a href="#indice">voltar ao índice</a></p></section>
+<section id="mascotes"><h2>Mascotes</h2><p>Bichinhos que seguem o dino no HUB (<code>!mascote</code> lista e troca). Vêm do Ninho da aventura (ovo chocado vira mascote em 75% das vezes), do 1º em dano no Chefão Mundial (12%) e do fóssil ou baú da Pesca de Fóssil (6%). Repetido vira 15 XP.</p><h3 id="mascotes-lista">Mascotes do sorteio</h3><div class="rolar"><table><thead><tr><th>mascote</th><th>raridade</th><th>chance</th></tr></thead><tbody>
+<tr><td>Caranguejinho</td><td><span style="color:#e8e8e8">comum</span></td><td>21,6%</td></tr>
+<tr><td>Besourinho</td><td><span style="color:#e8e8e8">comum</span></td><td>18,4%</td></tr>
+<tr><td>Tatuzinho</td><td><span style="color:#4aa8ff">raro</span></td><td>6,5%</td></tr>
+<tr><td>Ermitãozinho</td><td><span style="color:#4aa8ff">raro</span></td><td>5,4%</td></tr>
+<tr><td>Sapinho</td><td><span style="color:#4aa8ff">raro</span></td><td>5,4%</td></tr>
+<tr><td>Bombinha</td><td><span style="color:#b46cff">épico</span></td><td>1,6%</td></tr>
+<tr><td>Caranguejinho Dourado</td><td><span style="color:#ffd23a">lendário</span></td><td>0,5%</td></tr>
+<tr><td>Cogumelinho</td><td><span style="color:#e8e8e8">comum</span></td><td>13%</td></tr>
+<tr><td>Mosquitinho</td><td><span style="color:#4aa8ff">raro</span></td><td>5,4%</td></tr>
+<tr><td>Cobrinha</td><td><span style="color:#4aa8ff">raro</span></td><td>4,9%</td></tr>
+<tr><td>Escorpiãozinho</td><td><span style="color:#4aa8ff">raro</span></td><td>4,3%</td></tr>
+<tr><td>Nuvinha</td><td><span style="color:#4aa8ff">raro</span></td><td>4,3%</td></tr>
+<tr><td>Esqueletinho</td><td><span style="color:#b46cff">épico</span></td><td>2,2%</td></tr>
+<tr><td>Fantasminha</td><td><span style="color:#b46cff">épico</span></td><td>2,2%</td></tr>
+<tr><td>Mini Caranguejo-Rei</td><td><span style="color:#b46cff">épico</span></td><td>1,1%</td></tr>
+<tr><td>Mini Besouro-Tanque</td><td><span style="color:#b46cff">épico</span></td><td>1,1%</td></tr>
+<tr><td>Besourinho Dourado</td><td><span style="color:#ffd23a">lendário</span></td><td>0,5%</td></tr>
+<tr><td>Sapinho Dourado</td><td><span style="color:#ffd23a">lendário</span></td><td>0,5%</td></tr>
+<tr><td>Mini Sapo-Rei</td><td><span style="color:#ffd23a">lendário</span></td><td>0,5%</td></tr>
+<tr><td>Mini Serpente Ancestral</td><td><span style="color:#ffd23a">lendário</span></td><td>0,5%</td></tr>
+</tbody></table></div>
+<h3 id="mascotes-batalha">Pets de batalha</h3><p>Ajudam na aventura. Saem de chefão a partir do nível 8 (10% para quem mais bateu, 2,5% para os outros) e de ovo raro do Ninho (25%).</p><div class="rolar"><table><thead><tr><th>pet</th><th>raridade</th><th>o que faz</th></tr></thead><tbody>
+<tr><td>Água-Vivinha</td><td><span style="color:#b46cff">épico</span></td><td>cura quem está mais machucado</td></tr>
+<tr><td>Lobinho</td><td><span style="color:#b46cff">épico</span></td><td>morde o bicho mais perto</td></tr>
+<tr><td>Olhinho</td><td><span style="color:#b46cff">épico</span></td><td>atira no bicho mais perto</td></tr>
+<tr><td>Pteroninho</td><td><span style="color:#b46cff">épico</span></td><td>cata os ossos em volta</td></tr>
+<tr><td>Mini Golem</td><td><span style="color:#ffd23a">lendário</span></td><td>dá um escudo a quem está mais machucado</td></tr>
+<tr><td>Mini Rainha dos Céus</td><td><span style="color:#ffd23a">lendário</span></td><td>levanta quem caiu (1 vez por sala)</td></tr>
+</tbody></table></div><p class="topo"><a href="#indice">voltar ao índice</a></p></section>
+<section id="dominio"><h2>Domínio</h2><p>Cada planta e cada peixe tem 5 marcos, contados pelo que você já colheu e pescou na vida (<code>!dominio</code>). No 5º marco vem o título MESTRE com o nome da espécie.</p><h3 id="dominio-plantas">Plantas</h3><div class="rolar"><table><thead><tr><th>marco</th><th>planta rápida</th><th>planta de 3 h ou mais</th><th>ganha</th></tr></thead><tbody>
+<tr><td>1</td><td>10 colheitas</td><td>5 colheitas</td><td>semente de graça</td></tr>
+<tr><td>2</td><td>25 colheitas</td><td>12 colheitas</td><td>a isca dela vem 1,5x mais</td></tr>
+<tr><td>3</td><td>50 colheitas</td><td>25 colheitas</td><td>pode replantar sozinha (!replantar liga)</td></tr>
+<tr><td>4</td><td>100 colheitas</td><td>50 colheitas</td><td>8% de colheita DOURADA (XP e ossos em triplo)</td></tr>
+<tr><td>5</td><td>250 colheitas</td><td>100 colheitas</td><td>título, brilho na fazenda e 15% de dourada</td></tr>
+</tbody></table></div>
+<h3 id="dominio-peixes">Peixes</h3><div class="rolar"><table><thead><tr><th>marco</th><th>comum</th><th>incomum</th><th>raro</th><th>épico</th><th>lendário</th><th>ganha</th></tr></thead><tbody>
+<tr><td>1</td><td>10</td><td>6</td><td>4</td><td>2</td><td>1</td><td>4 s a mais para puxar</td></tr>
+<tr><td>2</td><td>25</td><td>15</td><td>10</td><td>5</td><td>2</td><td>+25% de XP de pesca</td></tr>
+<tr><td>3</td><td>50</td><td>30</td><td>20</td><td>10</td><td>4</td><td>1 !m a menos (nos pequenos, mais 4 s)</td></tr>
+<tr><td>4</td><td>100</td><td>60</td><td>40</td><td>20</td><td>8</td><td>versão especial vem 1,5x mais</td></tr>
+<tr><td>5</td><td>250</td><td>150</td><td>100</td><td>50</td><td>20</td><td>título, estrela no cartão e +50% de XP de pesca</td></tr>
+</tbody></table></div><p class="nota">Quantos peixes da espécie, pela raridade dela. Lixo e coisas estranhas não têm domínio.</p><p class="topo"><a href="#indice">voltar ao índice</a></p></section>
+<section id="conquistas"><h2>Conquistas e títulos</h2><p><code>!conquistas</code> mostra as suas. Cada conquista dá um título; <code>!titulo</code> lista todos os seus (conquistas, coleção e domínio) e <code>!titulo N</code> escolhe o que aparece no dino.</p><h3 id="conquistas-lista">Conquistas</h3><div class="rolar"><table><thead><tr><th>conquista</th><th>como ganhar</th><th>título</th></tr></thead><tbody>
+<tr><td>Primeira Vitória</td><td>vencer 1 minijogo</td><td>CAMPEÃO</td></tr>
+<tr><td>Dez Vitórias</td><td>vencer 10 minijogos</td><td>LENDA DOS JOGOS</td></tr>
+<tr><td>Rei do Morro</td><td>ser Rei do Morro</td><td>REI DO MORRO</td></tr>
+<tr><td>Nível 10</td><td>chegar ao nível 10</td><td>VETERANO</td></tr>
+<tr><td>Nível 25</td><td>chegar ao nível 25</td><td>ANCESTRAL</td></tr>
+<tr><td>Cem Mordidas</td><td>dar 100 mordidas</td><td>MANDÍBULA DE AÇO</td></tr>
+<tr><td>25 Nocautes</td><td>nocautear 25 dinos</td><td>TERROR DO HUB</td></tr>
+<tr><td>Matador de Chefão</td><td>vencer o Chefão Mundial</td><td>CAÇA-CHEFÃO</td></tr>
+<tr><td>Aventura Vencida</td><td>vencer 1 aventura</td><td>EXPLORADOR</td></tr>
+<tr><td>Pescador</td><td>pescar 10 peixes</td><td>PESCADOR</td></tr>
+<tr><td>Paleontólogo</td><td>achar 3 fósseis</td><td>PALEONTÓLOGO</td></tr>
+<tr><td>Forjador</td><td>forjar 5 vezes</td><td>FERREIRO</td></tr>
+<tr><td>Colecionador</td><td>ter 6 itens na mochila</td><td>COLECIONADOR</td></tr>
+<tr><td>Primeiro Mascote</td><td>ter 1 mascote</td><td>DOMADOR</td></tr>
+<tr><td>Sete Lives</td><td>aparecer em 7 lives diferentes</td><td>FIEL DA LIVE</td></tr>
+</tbody></table></div><p class="topo"><a href="#indice">voltar ao índice</a></p></section>
+<section id="updates"><h2>Updates</h2><p><code>!update</code> mostra o último no chat; <code>!update 2</code> o anterior.</p><h3 id="update-1">14/12 · Bot mais curto no chat</h3><ul><li>o bot responde em 1 linha; regar, colher, vender e comprar aparecem só na tela</li><li>!inv abre a mochila na tela, com os ícones</li><li>presente do dia uma vez por live (a meia-noite não conta de novo)</li><li>!update continua mostrando tudo</li></ul>
+<h3 id="update-2">13/12 · Coleção, ovo do dino novo e lives contadas</h3><ul><li>!colecao: peixes, colheitas, chefões e lendários, com títulos (!titulo)</li><li>dino novo nasce de um ovo no meio da tela</li><li>cada live que você volta conta: marcos de 3 a 100 lives dão ossos, sem perder nada se faltar</li><li>também hoje: pesca nova (!ceva !viveiro !armar), fazenda mais barata e fogueira do descanso no NV16+</li><li>arte nova na pesca, na fazenda, na vila e na aventura</li></ul>
+<h3 id="update-3">13/12 · Pesca no molde da fazenda e a fogueira do descanso</h3><ul><li>pesca: !carretilha !anzol !bone, !ceva, !viveiro e !armar (pescam com a live desligada)</li><li>fazenda mais barata: aspersor, silo, canteiros e ferramentas</li><li>descanso depois do chefão do NV16+: !encerrar leva bônus de ossos, !seguir cura</li><li>!item N mostra tudo do item: lendário, essência, forja e preço</li><li>maré alta visível e ícones que se leem em qualquer fundo</li></ul>
+<h3 id="update-4">09/12 · Lendários de verdade e batalha viva</h3><ul><li>lendários mais fortes: status crescem com o nível, efeito e brilho únicos</li><li>vaga LV100 20 mil, LV200 45 mil</li><li>7 bichos novos</li><li>efeitos de mapa: vento, meteoros, lava, maré, esporos, terremoto</li><li>obras do construtor novas e animadas</li><li>bardo toca só no ataque e no buff</li><li>3D: arena larga, física, folhas e fogo</li></ul>
+<h3 id="update-5">08/12 · Fazenda idle e o Bardo</h3><ul><li>!silo colhe e replanta sozinho enquanto você está fora</li><li>!aspersor rega sozinho, até com a live desligada</li><li>plantas de 12 h e 24 h: Árvore de Âmbar e Lírio da Lua</li><li>!classe bardo + !instrumento guitarra, sax, banjo, flauta ou tambor (cada um com som e efeito)</li><li>loja: vaga lendária no nível 100 e 200</li><li>medidor de VIDA na aventura</li><li>salas calmas em 2D</li><li>!ideia sem corte</li></ul>
+<h3 id="update-6">06/12 · Ideias e novidades no chat</h3><ul><li>!update mostra o que mudou (!update 2, o anterior)</li><li>!ideia ou !feedback: escreva sua ideia, ela fica anotada para virar update</li><li>update novo avisa no chat quando entra; se a aventura estiver rodando, entra quando o bando voltar ao HUB</li></ul>
+<h3 id="update-7">06/12 · Update de dezembro</h3><ul><li>quem fisga ou pesca fica com o nome na frente, com a borda brilhando</li><li>minijogos só quando alguém pede: !minigame</li><li>comando com 1 letra errada funciona (!colhr vira !colhe)</li><li>rede no nível 15, lança no 30, covo no 45</li><li>nível 30+ sem classe ganha um lembrete do !classe</li><li>!update mostra isto</li></ul>
+<h3 id="update-8">06/12 · Mundo 3D e rio</h3><ul><li>com o 3D ligado: os 14 minijogos e as salas calmas da aventura em 3D</li><li>escavação em blocos, com baú, osso e fóssil enterrados</li><li>rio que atravessa o lago: o dino cruza com a pata na água</li><li>HUB 3D com lago fundo, morros e buracos que fecham sozinhos</li></ul>
+<h3 id="update-9">01/12 · Profundezas e Pesca 2</h3><ul><li>aventura: 5 regiões novas do nível 11 ao 15 e variações do 16 em diante</li><li>pets de batalha, itens do fundo e conjunto por classe</li><li>!essencia põe fogo, gelo, raio ou veneno num item</li><li>pesca até o nível 100: !rede, !lanca, !covo e !petrecho</li><li>!vincular junta o dino do YouTube com o da Twitch</li></ul><p class="topo"><a href="#indice">voltar ao índice</a></p></section>
+<footer>gerado do jogo em 14/12/2026, 01:24 · versão 694c43e</footer>
+</main>
+</body>
+</html>
