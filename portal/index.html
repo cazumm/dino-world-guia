@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- a página pode morar no GitHub Pages: o servidor fica atrás do túnel da Cloudflare (*.trycloudflare.com) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.trycloudflare.com wss://*.trycloudflare.com http://localhost:* ws://localhost:*; frame-src https://player.twitch.tv; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin">
+  <title>DINO WORLD · Portal</title>
+  <script type="module" crossorigin src="./assets/index-BtCsOBgc.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BTVJov19.css">
+</head>
+<body>
+  <!-- todo texto visível é desenhado em canvas com a fonte bitmap do jogo (o texto fica no aria-label) -->
+  <header>
+    <div id="titulo"></div>
+    <div id="situacao"></div>
+    <div id="quem"></div>
+    <button id="botaoTeste" class="botao" type="button" hidden></button>
+    <button id="botaoTwitch" class="botao" type="button" hidden></button>
+    <button id="sair" class="botao" type="button" hidden></button>
+  </header>
+  <div id="aviso" hidden></div>
+  <main>
+    <section id="palco">
+      <div id="caixaTela"><canvas id="tela" aria-label="Tela do jogo ao vivo"></canvas></div>
+      <div id="barra">
+        <button id="telaCheia" class="botao" type="button"></button>
+        <button id="botaoPlayer" class="botao" type="button"></button>
+      </div>
+      <div id="player" hidden></div>
+    </section>
+    <aside id="lado">
+      <div id="convite" hidden></div>
+      <canvas id="painel" tabindex="0" hidden></canvas>
+    </aside>
+  </main>
+
+  <div id="teste" hidden>
+    <div class="caixa">
+      <div id="testeTitulo"></div>
+      <div id="testeAviso"></div>
+      <div id="listaTeste"></div>
+      <button id="fecharTeste" class="botao" type="button"></button>
+    </div>
+  </div>
+
+  <div id="card" hidden></div>
+</body>
+</html>
